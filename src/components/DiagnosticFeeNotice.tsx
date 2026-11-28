@@ -85,13 +85,13 @@ export default function DiagnosticFeeNotice({
 
       <ul className="mt-5 space-y-2 text-sm leading-relaxed text-gray-700">
         <li>
-          <span className="font-semibold text-gray-900">More than one appliance?</span> Each additional appliance diagnosed on the same visit is {ADDITIONAL_APPLIANCE_FEE_LABEL}. If you approve repairs on both, {DIAGNOSTIC_FEE_LABEL} is credited toward the higher-priced repair and {ADDITIONAL_APPLIANCE_FEE_LABEL} toward the other. If you repair only one, {DIAGNOSTIC_FEE_LABEL} is credited toward that repair.
-        </li>
-                <li>
-          <span className="font-semibold text-gray-900">Diagnostic Fee Credit.</span> The {DIAGNOSTIC_FEE_LABEL} diagnostic fee is credited toward an approved appliance repair of the diagnosed issue within {QUOTE_VALID_DAYS} days. The credit does not apply to separate handyman, plumbing, installation, or other services that are not part of the diagnosed appliance repair. These services are quoted separately before work begins.
+          <span className="font-semibold text-gray-900">More than one appliance?</span> The first appliance is {DIAGNOSTIC_FEE_LABEL}. A second appliance diagnosed during the same visit is an additional {ADDITIONAL_APPLIANCE_FEE_LABEL}, for a total of $298. Each fee applies toward the approved repair of its own appliance. For example, if you repair only the second machine, the repair credit is {ADDITIONAL_APPLIANCE_FEE_LABEL}.
         </li>
         <li>
-          <span className="font-semibold text-gray-900">Example:</span> if a repair&apos;s labor is $269, you pay {DIAGNOSTIC_FEE_LABEL} at the diagnostic visit and $90 in labor plus parts when the repair is done.
+          <span className="font-semibold text-gray-900">Diagnostic Fee Credit.</span> The diagnostic fee is credited toward an approved appliance repair of the diagnosed issue within {QUOTE_VALID_DAYS} days. The credit does not apply to separate handyman, plumbing, installation, or other services that are not part of the diagnosed appliance repair. These services are quoted separately before work begins.
+        </li>
+        <li>
+          <span className="font-semibold text-gray-900">Example:</span> if a repair's labor is $269, you pay {DIAGNOSTIC_FEE_LABEL} at the diagnostic visit and $90 in labor plus parts when the repair is done.
         </li>
       </ul>
 
