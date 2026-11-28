@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: "What if I need more than one appliance checked?",
-    a: `Each additional appliance diagnosed on the same visit is ${ADDITIONAL_APPLIANCE_FEE_LABEL}. If you approve repairs on both, ${DIAGNOSTIC_FEE_LABEL} is credited toward the higher-priced repair and ${ADDITIONAL_APPLIANCE_FEE_LABEL} toward the other. If you repair only one, ${DIAGNOSTIC_FEE_LABEL} is credited toward that repair.`,
+    a: `The first appliance is ${DIAGNOSTIC_FEE_LABEL}. A second appliance diagnosed during the same visit is an additional ${ADDITIONAL_APPLIANCE_FEE_LABEL}, for a total of $298. Each fee applies toward the approved repair of its own appliance. For example, if you repair only the second machine, the repair credit is ${ADDITIONAL_APPLIANCE_FEE_LABEL}.`,
   },
   {
     q: "How long is my repair quote valid?",
@@ -133,7 +133,7 @@ export default function ServicePricing() {
       {/* Installation */}
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-3">Installation &amp; haul-away</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-black mb-3">Installation & haul-away</h2>
           <p className="text-gray-600 mb-8 max-w-3xl">
             Minimum fees for appliances purchased from Bettar. Pricing varies for appliances purchased elsewhere, so call us for a quote.
           </p>
@@ -160,9 +160,9 @@ export default function ServicePricing() {
       {/* Other services */}
       <section className="py-16 bg-[#F4F7FF]">
         <div className="max-w-5xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-3">Plumbing &amp; renovations</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-black mb-3">Plumbing & renovations</h2>
           <p className="text-gray-600 mb-8 max-w-3xl">
-            Plumbing, heating, and renovation work is priced by the job. Call us or request service and we&apos;ll give you a quote.
+            Plumbing, heating, and renovation work is priced by the job. Call us or request service and we'll give you a quote.
           </p>
           <ul className="grid gap-4 sm:grid-cols-2">
             {otherServices.map((s) => (
@@ -208,7 +208,7 @@ export default function ServicePricing() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/request-service"
-              className="bg-[#D32F2F] text-white px-8 py-4 rounded-lg hover:bg-[#B71C1C] transition-colors font-semibold text-lg"
+              className="bg-[#D32F2F] text-white px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors font-semibold text-lg"
             >
               Request Service
             </Link>
