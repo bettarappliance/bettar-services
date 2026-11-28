@@ -7,7 +7,7 @@ export const DIAGNOSTIC_FEE = 179;
 export const DIAGNOSTIC_FEE_LABEL = `$${DIAGNOSTIC_FEE}`;
 
 /** Diagnosing each additional appliance on the same visit. */
-export const ADDITIONAL_APPLIANCE_FEE = 40;
+export const ADDITIONAL_APPLIANCE_FEE = 119;
 export const ADDITIONAL_APPLIANCE_FEE_LABEL = `$${ADDITIONAL_APPLIANCE_FEE}`;
 
 /**
