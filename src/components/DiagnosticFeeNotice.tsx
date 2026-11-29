@@ -91,7 +91,7 @@ export default function DiagnosticFeeNotice({
           <span className="font-semibold text-gray-900">Diagnostic Fee Credit.</span> The diagnostic fee is credited toward an approved appliance repair of the diagnosed issue within {QUOTE_VALID_DAYS} days. The credit does not apply to separate handyman, plumbing, installation, or other services that are not part of the diagnosed appliance repair. These services are quoted separately before work begins.
         </li>
         <li>
-          <span className="font-semibold text-gray-900">Example:</span> if a repair's labor is $269, you pay {DIAGNOSTIC_FEE_LABEL} at the diagnostic visit and $90 in labor plus parts when the repair is done.
+          <span className="font-semibold text-gray-900">Example:</span> if a repair&apos;s labor is $269, you pay {DIAGNOSTIC_FEE_LABEL} at the diagnostic visit and $90 in labor plus parts when the repair is done.
         </li>
       </ul>
 

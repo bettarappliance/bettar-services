@@ -162,7 +162,7 @@ export default function ServicePricing() {
         <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-bold text-black mb-3">Plumbing & renovations</h2>
           <p className="text-gray-600 mb-8 max-w-3xl">
-            Plumbing, heating, and renovation work is priced by the job. Call us or request service and we'll give you a quote.
+            Plumbing, heating, and renovation work is priced by the job. Call us or request service and we&apos;ll give you a quote.
           </p>
           <ul className="grid gap-4 sm:grid-cols-2">
             {otherServices.map((s) => (
