@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: "What if I need more than one appliance checked?",
-    a: `The first appliance is ${DIAGNOSTIC_FEE_LABEL}. A second appliance diagnosed during the same visit is an additional ${ADDITIONAL_APPLIANCE_FEE_LABEL}, for a total of $298. Each fee applies toward the approved repair of its own appliance. For example, if you repair only the second machine, the repair credit is ${ADDITIONAL_APPLIANCE_FEE_LABEL}.`,
+    a: `The first appliance is ${DIAGNOSTIC_FEE_LABEL}. A second appliance diagnosed during the same visit is an additional ${ADDITIONAL_APPLIANCE_FEE_LABEL}, for a total of $304. Each fee applies toward the approved repair of its own appliance. For example, if you repair only the second machine, the repair credit is ${ADDITIONAL_APPLIANCE_FEE_LABEL}.`,
   },
   {
     q: "How long is my repair quote valid?",
