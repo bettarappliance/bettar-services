@@ -8,8 +8,8 @@ export const DIAGNOSTIC_FEE_LABEL = `$${DIAGNOSTIC_FEE}`;
 
 /** Diagnosing each additional appliance on the same visit. */
 export const ADDITIONAL_APPLIANCE_FEE = 125;
-export const ADDITIONAL_APPLIANCE_FEE_LABEL = `${ADDITIONAL_APPLIANCE_FEE}`;
-export const TWO_APPLIANCE_FEE_LABEL = `${DIAGNOSTIC_FEE + ADDITIONAL_APPLIANCE_FEE}`;
+export const ADDITIONAL_APPLIANCE_FEE_LABEL = `$${ADDITIONAL_APPLIANCE_FEE}`;
+export const TWO_APPLIANCE_FEE_LABEL = `$${DIAGNOSTIC_FEE + ADDITIONAL_APPLIANCE_FEE}`;
 
 /**
  * Service call (diagnostic) is valid for this many days from the initial visit,
