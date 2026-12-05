@@ -291,9 +291,20 @@ export default function Appliances() {
       <Header />
 
       {/* Hero Section */}
-      <section className="py-8 sm:py-10 md:py-14 bg-[#F4F7FF]">
+      <section className="py-8 sm:py-10 md:py-14 bg-gradient-to-br from-[#edf5ed] via-white to-[#fff0ed]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-4xl mx-auto">
+            <svg aria-hidden="true" viewBox="0 0 260 160" className="mx-auto mb-3 w-48 sm:w-64 drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+              <rect x="28" y="16" width="86" height="136" rx="7" fill="#b9c3cb" stroke="#657582" strokeWidth="2"/>
+              <rect x="33" y="21" width="76" height="83" rx="4" fill="#e2e8ec"/><rect x="33" y="108" width="76" height="39" rx="4" fill="#cbd5dc"/>
+              <path d="M100 36v47M100 115v23" stroke="#657582" strokeWidth="4" strokeLinecap="round"/>
+              <rect x="136" y="55" width="96" height="97" rx="6" fill="#dce3e8" stroke="#657582" strokeWidth="2"/>
+              <circle cx="184" cy="111" r="30" fill="#8395a3"/><circle cx="184" cy="111" r="23" fill="#34495b"/><path d="M165 105q20-15 39 0" stroke="#a6c5d5" strokeWidth="3" fill="none"/>
+              <path d="M143 67h82" stroke="#657582" strokeWidth="3"/>
+              <path d="M71 17v135M28 48h86M184 55v97M136 80h96" stroke="#b51e32" strokeWidth="9"/>
+              {[ [71,17],[184,55] ].map(([x,y],i)=><g key={i} transform={`translate(${x} ${y})`} fill="#b51e32" stroke="#8e1828" strokeWidth="1.5"><path d="M0 0C-36-28-40 12 0 0C36-28 40 12 0 0Z"/><path d="M0 0l-16 24 14-5 3-19 15 24-14-5Z"/><circle r="5" fill="#d4af37"/></g>)}
+            </svg>
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#a51d2d]">Give your home a Christmas upgrade</p>
             <p className="inline-block text-xs sm:text-sm font-semibold text-[#002D72] uppercase tracking-wider mb-3 sm:mb-4 px-3 py-1 rounded-full bg-white/80 border border-[#002D72]/20 shadow-sm">
               Bettar Appliance Master · Kensington showroom
             </p>
