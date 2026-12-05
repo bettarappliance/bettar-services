@@ -39,19 +39,21 @@ function GoogleReviewsContent() {
   }>({ reviews: [] });
 
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/google-reviews")
       .then(r => r.json())
       .then(setState)
-      .catch(() => setState({ reviews: [], error: "Failed to load reviews" }));
+      .catch(() => setState({ reviews: [], error: "Failed to load reviews" }))
+      .finally(() => setLoading(false));
   }, []);
 
   // Use only API reviews - no fallbacks
   const reviews = state.reviews || [];
 
-  // Filter for highest ratings (4-5 stars)
-  const highRatedReviews = reviews.filter(review => review.rating >= 4);
+  // Filter for five-star ratings only
+  const highRatedReviews = reviews.filter(review => review.rating === 5);
 
   const goToPrevious = () => {
     setCurrentReviewIndex((prevIndex) => {
@@ -72,12 +74,12 @@ function GoogleReviewsContent() {
   // };
 
   // Show loading state
-  if (state.reviews.length === 0 && !state.error) {
+  if (loading) {
     return (
       <section className="py-12 md:py-20 bg-[#F0F5FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-center text-[#dc2626] mb-10 md:mb-16">
-            What Our Customers Say
+            What Our Customers Say on Google
           </h2>
           <div className="flex justify-center items-center h-64">
             <div className="text-gray-500">Loading reviews...</div>
@@ -93,10 +95,10 @@ function GoogleReviewsContent() {
       <section className="py-12 md:py-20 bg-[#F0F5FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-center text-[#dc2626] mb-10 md:mb-16">
-            What Our Customers Say
+            What Our Customers Say on Google
           </h2>
           <div className="flex justify-center items-center h-64">
-            <div className="text-gray-500">No reviews available at the moment.</div>
+            <div className="text-gray-500"><a className="underline text-[#002D72]" href={state.sourceUrl || "https://www.google.com/maps/search/?api=1&query=Bettar+Appliance+Master+Kensington+MD"} target="_blank" rel="noopener noreferrer">Read our customer reviews on Google</a></div>
           </div>
         </div>
       </section>
@@ -107,7 +109,7 @@ function GoogleReviewsContent() {
     <section className="py-12 md:py-20 bg-[#F0F5FF]" suppressHydrationWarning={true}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-center text-[#dc2626] mb-8 md:mb-16">
-          What Our Customers Say
+          What Our Customers Say on Google
         </h2>
         
         <div className="relative w-full">
@@ -130,7 +132,7 @@ function GoogleReviewsContent() {
                       <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                     </svg>
                 </div>
-                <p className="text-gray-700 mb-4 flex-grow text-sm md:text-base line-clamp-5 overflow-hidden">
+                <p className="text-gray-700 mb-4 flex-grow text-sm md:text-base whitespace-pre-line">
                   {review.text}
                 </p>
                 <div className="mt-auto flex items-center pt-2">
@@ -150,7 +152,7 @@ function GoogleReviewsContent() {
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#1e3a8a] text-sm sm:text-base truncate">{review.author_name}</p>
+                    <p className="font-semibold text-[#1e3a8a] text-sm sm:text-base truncate">{review.author_url ? <a href={review.author_url} target="_blank" rel="noopener noreferrer" className="underline">{review.author_name}</a> : review.author_name}</p>
                     <p className="text-xs sm:text-sm text-gray-500">{review.relative_time}</p>
                   </div>
                 </div>
@@ -183,12 +185,12 @@ function GoogleReviewsContent() {
                 
                 {/* Review Button */}
                 <a
-                  href={state.sourceUrl || "https://www.google.com/maps"}
+                  href={state.sourceUrl || "https://www.google.com/maps/search/?api=1&query=Bettar+Appliance+Master+Kensington+MD"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-[#002D72] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#1e3a8a] transition-colors flex items-center justify-center"
                 >
-                  <span>review us on</span>
+                  <span>See all reviews on</span>
                   <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center ml-2">
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none">
                       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
