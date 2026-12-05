@@ -4,6 +4,7 @@ import { GeistMono as geistMono } from "geist/font/mono";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
 import Script from "next/script";
+import Link from "next/link";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import BackToTop from "../components/BackToTop";
 export const metadata: Metadata = {
@@ -160,7 +161,7 @@ export default function RootLayout({
           <aside className="bettar-holiday-footer">
             <strong>🎄 Merry Christmas from Bettar! 🎄</strong>
             Wishing our neighbors a warm and wonderful holiday season.
-            <div><a href="/appliances">Shop appliances</a> · <a href="/request-service">Schedule repair</a></div>
+            <div><Link href="/appliances">Shop appliances</Link> · <Link href="/request-service">Schedule repair</Link></div>
           </aside>
         </div>
         <BackToTop />
