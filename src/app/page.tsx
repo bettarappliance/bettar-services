@@ -388,20 +388,7 @@ export default function Home() {
                   className="object-contain object-center lg:object-right drop-shadow-xl"
                   priority
                 />
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <svg viewBox="0 0 600 420" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
-                    <defs>
-                      <linearGradient id="holidaySatin" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#790b20"/><stop offset=".22" stopColor="#d42a43"/><stop offset=".48" stopColor="#f65a68"/><stop offset=".7" stopColor="#b41430"/><stop offset="1" stopColor="#790b20"/></linearGradient>
-                      <linearGradient id="holidayFold"><stop stopColor="#6d091c"/><stop offset=".45" stopColor="#df3049"/><stop offset=".75" stopColor="#a10d29"/><stop offset="1" stopColor="#f35a69"/></linearGradient>
-                    </defs>
-                    <g transform="translate(300 164)" style={{filter:"drop-shadow(0 4px 3px rgba(0,0,0,.24))"}}>
-                      <path d="M-205 -9H205V9H-205Z" fill="url(#holidaySatin)"/>
-                      <path d="M-7 3C-48 12 -80 -2 -76 -29C-72 -52 -38 -39 0 -8C38 -39 72 -52 76 -29C80 -2 48 12 7 3Z" fill="url(#holidayFold)" stroke="#9a1029"/>
-                      <path d="M-5 1Q-38 27 -53 70L-28 59 -18 77Q-10 33 5 7M5 1Q38 27 53 70L28 59 18 77Q10 33 -5 7" fill="url(#holidayFold)"/>
-                      <rect x="-12" y="-12" width="24" height="23" rx="7" fill="url(#holidaySatin)"/>
-                    </g>
-                  </svg>
-                </div>
+                
               </div>
 
               
