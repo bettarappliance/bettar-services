@@ -125,10 +125,21 @@ export default function RootLayout({
           .bettar-holiday-lights i:nth-child(3n+1){background:#268b55;color:#268b55}
           .bettar-holiday-banner{background:linear-gradient(110deg,#123b70,#165b33);color:white;text-align:center;padding:14px 16px;border-bottom:3px solid #d4af37;font-size:14px;line-height:1.5}
           .bettar-holiday-banner strong{display:block;font-size:18px;color:#fff}
+          .bettar-holiday-banner{position:relative;z-index:1;padding:22px 16px;background:linear-gradient(110deg,#123b70,#165b33,#8c2330)}
           .bettar-holiday-banner a{color:white;text-decoration:underline;text-underline-offset:3px}
+          .bettar-snow{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+          .bettar-snow span{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px #547b9d;font-size:18px;animation:bettar-fall 13s linear infinite}
+          @keyframes bettar-fall{to{transform:translate(45px,110vh) rotate(180deg)}}
+          @media(prefers-reduced-motion:reduce){.bettar-snow{display:none}}
+          header a[href="/"]:first-child{position:relative}
+          header a[href="/"]:first-child:after{content:"";position:absolute;left:0;top:-8px;width:29px;height:18px;transform:rotate(-20deg);background:linear-gradient(to bottom,#c92132 0 75%,white 75%);border-radius:80% 15% 20% 15%;pointer-events:none}
+          header a[href="/"]:first-child:before{content:"";position:absolute;left:23px;top:-10px;width:8px;height:8px;background:white;border-radius:50%;z-index:1;pointer-events:none}
         `}</style>
         <div className="bettar-holiday-lights" aria-hidden="true">
           {Array.from({length: 24}, (_, i) => <i key={i} />)}
+        </div>
+        <div className="bettar-snow" aria-hidden="true">
+          {Array.from({length: 22}, (_, i) => <span key={i} style={{left: ((i * 37) % 100) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
         </div>
         <div className="pt-[60px] sm:pt-16">
           <aside className="bettar-holiday-banner" aria-label="Christmas at Bettar">
