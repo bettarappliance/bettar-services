@@ -127,6 +127,14 @@ export default function RootLayout({
           .bettar-holiday-banner strong{display:block;font-size:18px;color:#fff}
           .bettar-holiday-banner{position:relative;z-index:1;padding:22px 16px;background:linear-gradient(110deg,#123b70,#165b33,#8c2330)}
           .bettar-holiday-banner a{color:white;text-decoration:underline;text-underline-offset:3px}
+          .bettar-holiday-garland{display:flex;justify-content:space-around;align-items:center;overflow:hidden;height:30px;background:repeating-linear-gradient(135deg,#123e29 0 12px,#165b33 12px 24px);border-bottom:2px solid #d4af37;color:#f6d783;font-size:17px;position:relative;z-index:2}
+          .bettar-holiday-garland span:nth-child(even){color:#ffb0a5}
+          .bettar-holiday-shell{background:linear-gradient(120deg,#edf5ed,#fff 48%,#fff1ed)}
+          .bettar-holiday-shell main{border-top:3px solid #d4af37}
+          .bettar-holiday-shell footer{border-top:5px solid #d4af37}
+          .bettar-holiday-footer{background:linear-gradient(110deg,#123b70,#165b33);color:#fff;text-align:center;padding:26px 16px;border-top:4px solid #d4af37}
+          .bettar-holiday-footer strong{display:block;font-size:22px;margin-bottom:6px}
+          .bettar-holiday-footer a{color:white;text-decoration:underline}
           .bettar-snow{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
           .bettar-snow span{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px #547b9d;font-size:18px;animation:bettar-fall 13s linear infinite}
           @keyframes bettar-fall{to{transform:translate(45px,110vh) rotate(180deg)}}
@@ -141,13 +149,19 @@ export default function RootLayout({
         <div className="bettar-snow" aria-hidden="true">
           {Array.from({length: 22}, (_, i) => <span key={i} style={{left: ((i * 37) % 100) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
         </div>
-        <div className="pt-[60px] sm:pt-16">
+        <div className="bettar-holiday-shell pt-[60px] sm:pt-16">
+          <div className="bettar-holiday-garland" aria-hidden="true">{Array.from({length: 16}, (_, i) => <span key={i}>{["🌿","●","✦","🔔"][i % 4]}</span>)}</div>
           <aside className="bettar-holiday-banner" aria-label="Christmas at Bettar">
             <strong>🎄 Make Your Home Holiday Ready! 🎄</strong>
             Appliance sales, delivery, installation, haul-away and repair — your local experts since 1945.
             {" "}<a href="tel:3019492500">Call 301-949-2500</a>
           </aside>
           {children}
+          <aside className="bettar-holiday-footer">
+            <strong>🎄 Merry Christmas from Bettar! 🎄</strong>
+            Wishing our neighbors a warm and wonderful holiday season.
+            <div><a href="/appliances">Shop appliances</a> · <a href="/request-service">Schedule repair</a></div>
+          </aside>
         </div>
         <BackToTop />
         <Analytics />
