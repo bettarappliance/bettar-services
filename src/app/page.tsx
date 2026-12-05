@@ -28,6 +28,16 @@ type BettarAppliance = {
 };
 
 export default function Home() {
+  const [heroReviews, setHeroReviews] = useState<{author_name:string; text:string; rating:number; author_url?:string}[]>([]);
+  const [heroReviewIndex, setHeroReviewIndex] = useState(0);
+  const [googleSummary, setGoogleSummary] = useState<{rating?:number; total?:number; sourceUrl?:string}>({});
+  useEffect(() => {
+    fetch("/api/google-reviews").then(r => r.json()).then(data => {
+      setHeroReviews((Array.isArray(data.reviews) ? data.reviews : []).filter((r: {rating:number; text:string}) => r.rating === 5 && r.text?.trim()));
+      setGoogleSummary(data);
+    }).catch(() => {});
+  }, []);
+  const heroReview = heroReviews[heroReviewIndex];
   // Carousel state
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   
@@ -301,11 +311,11 @@ export default function Home() {
           style={{ backgroundImage: 'radial-gradient(circle, #002D72 1px, transparent 1px)', backgroundSize: '32px 32px' }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-8 py-16 sm:py-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-8 py-8 sm:py-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
 
             {/* ── Left: copy ── */}
-            <div className="space-y-7">
+            <div className="space-y-4">
 
               <div className="inline-flex items-center gap-2 rounded-full bg-[#165b33] px-4 py-2 text-sm font-bold text-white">🎄 Christmas at Bettar · Since 1945</div>
               <p className="text-sm font-bold uppercase tracking-widest text-[#002D72]">Bettar Appliance Master</p>
@@ -317,6 +327,20 @@ export default function Home() {
                 Celebrate the season with appliances you can count on. Shop leading brands, arrange delivery, installation and old appliance haul-away, or schedule expert appliance repair.
               </p>
 
+              <aside className="rounded-xl border border-[#002D72]/15 bg-white p-4 shadow-sm max-w-xl" aria-label="Featured Google customer reviews">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="font-bold text-[#002D72] text-sm">Customer reviews on Google</span>
+                  {heroReview && <span className="text-amber-600 tracking-wider" aria-label="5 out of 5 stars">★★★★★</span>}
+                </div>
+                {heroReview ? <>
+                  <p className="mt-2 text-sm text-gray-700 line-clamp-3">{heroReview.text}</p>
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-gray-700">{heroReview.author_url ? <a href={heroReview.author_url} target="_blank" rel="noopener noreferrer">{heroReview.author_name}</a> : heroReview.author_name}</span>
+                    {heroReviews.length > 1 && <button type="button" onClick={() => setHeroReviewIndex(i => (i+1)%heroReviews.length)} className="text-xs font-semibold text-[#002D72] underline">Next review →</button>}
+                  </div>
+                </> : <p className="mt-1 text-sm text-gray-600">Discover what our customers say about Bettar.</p>}
+                <a href={googleSummary.sourceUrl || "https://www.google.com/maps/search/?api=1&query=Bettar+Appliance+Master+Kensington+MD"} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[#002D72] underline">{googleSummary.rating ? `${googleSummary.rating}/5 · ${googleSummary.total ?? ""} Google reviews · ` : ""}See all reviews on Google</a>
+              </aside>
               {/* Trust badges */}
               <div className="flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-sm">
