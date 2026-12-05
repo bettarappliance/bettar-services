@@ -288,9 +288,6 @@ export default function Home() {
       />
       <Header />
 
-      <div aria-hidden="true" className="relative z-10 flex justify-around overflow-hidden bg-[#165b33] text-xl sm:text-3xl py-1 border-b-4 border-[#d4af37]">
-        {Array.from({length: 12}, (_, i) => <span key={i}>{["🌿","🔴","🌿","🔔"][i % 4]}</span>)}
-      </div>
       {/* Hero Section */}
       <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-white">
         {/* Subtle light-blue gradient wash */}
@@ -393,6 +390,16 @@ export default function Home() {
                 />
               </div>
 
+              <svg aria-hidden="true" viewBox="0 0 180 250" className="absolute bottom-0 left-0 w-28 sm:w-40 lg:w-48 drop-shadow-lg pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<path d="M90 3 94 15 107 15 97 23 101 36 90 28 79 36 83 23 73 15 86 15Z" fill="#d4af37"/>
+<rect x="81" y="192" width="18" height="35" rx="3" fill="#79513b"/>
+<path d="M90 25 40 104 57 104 22 158 44 158 8 210 172 210 136 158 158 158 123 104 140 104Z" fill="#165b33"/>
+<path d="M90 25 90 210 172 210 136 158 158 158 123 104 140 104Z" fill="#10432d"/>
+<path d="M58 81 Q92 103 123 105 M38 139 Q90 170 143 158 M23 190 Q90 218 158 190" fill="none" stroke="#e9c76b" strokeWidth="3"/>
+{[[70,73],[107,89],[51,127],[94,120],[124,144],[38,181],[80,177],[112,190],[144,194]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="5" fill={i%2?"#e8c66a":"#bd2639"}/>)}
+<rect x="15" y="211" width="43" height="30" rx="2" fill="#a51d2d"/><path d="M36 211v30M15 224h43" stroke="#e8c66a" strokeWidth="5"/>
+<rect x="112" y="216" width="49" height="25" rx="2" fill="#123b70"/><path d="M136 216v25M112 227h49" stroke="#e8c66a" strokeWidth="5"/>
+</svg>
               {/* ── Floating: Rating badges (top right) ── */}
               <div className="absolute top-4 right-0 sm:right-2 flex flex-col gap-2">
                 {/* Google */}
