@@ -310,8 +310,8 @@ export default function Home() {
           style={{ backgroundImage: 'radial-gradient(circle, #002D72 1px, transparent 1px)', backgroundSize: '32px 32px' }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-8 py-8 sm:py-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 py-6 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1fr_1fr_300px] gap-5 xl:gap-6 items-center">
 
             {/* ── Left: copy ── */}
             <div className="space-y-4">
@@ -326,11 +326,7 @@ export default function Home() {
                 Celebrate the season with appliances you can count on. Shop leading brands, arrange delivery, installation and old appliance haul-away, or schedule expert appliance repair.
               </p>
 
-              <aside className="rounded-xl border border-[#002D72]/15 bg-white p-3 shadow-sm max-w-xl" aria-label="Featured Google customer testimonial">
-                <div className="flex items-center justify-between gap-2"><span className="text-amber-600 tracking-wider" aria-label="5 out of 5 stars">★★★★★</span><span className="text-xs font-medium text-gray-500">Google review</span></div>
-                <p className="mt-1 text-sm text-gray-700">“{featuredReviews[0].text}”</p>
-                <p className="mt-1 text-xs font-bold text-[#002D72]">— {featuredReviews[0].name}</p>
-              </aside>
+
               {/* Trust badges */}
               <div className="flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-sm">
@@ -406,13 +402,6 @@ export default function Home() {
               </div>
 
               
-              <div className="absolute bottom-0 left-0 right-0 z-10 grid grid-cols-2 gap-2 sm:gap-3">
-                {featuredReviews.slice(1,3).map(review => <article key={review.name} className="rounded-xl bg-white border border-[#002D72]/15 shadow-lg p-3">
-                  <div className="flex flex-wrap items-center justify-between gap-1"><span className="text-amber-600 text-sm" aria-label="5 out of 5 stars">★★★★★</span><span className="text-[10px] text-gray-500">Google review</span></div>
-                  <p className="text-xs sm:text-sm text-gray-700 mt-1">“{review.text}”</p>
-                  <p className="text-xs font-bold text-[#002D72] mt-1">— {review.name}</p>
-                </article>)}
-              </div>
               {/* ── Floating: Rating badges (top right) ── */}
               <div className="absolute top-4 right-0 sm:right-2 flex flex-col gap-2">
                 {/* Google */}
@@ -431,6 +420,14 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <aside className="lg:col-span-2 xl:col-span-1 self-start grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2" aria-label="Featured five-star Google testimonials">
+              <h2 className="sm:col-span-2 xl:col-span-1 text-sm font-bold text-[#002D72]">What our customers say</h2>
+              {featuredReviews.map(review => <article key={review.name} className="rounded-lg bg-white border border-[#002D72]/15 shadow-sm px-3 py-2">
+                <div className="flex items-center justify-between gap-1"><span className="text-amber-600 text-xs tracking-wide" aria-label="5 out of 5 stars">★★★★★</span><span className="text-[10px] text-gray-500">Google review</span></div>
+                <p className="text-xs leading-snug text-gray-700 mt-1">“{review.text}”</p>
+                <p className="text-[11px] font-bold text-[#002D72] mt-1">— {review.name}</p>
+              </article>)}
+            </aside>
           </div>
 
           {/* Scroll nudge */}
@@ -1885,13 +1882,7 @@ export default function Home() {
       {/* What Our Customers Say Section */}
       <section className="bg-[#F0F5FF] overflow-x-hidden overflow-y-hidden">
         <div className="max-w-7xl mx-auto px-6 overflow-x-hidden">
-          <section className="max-w-7xl mx-auto px-4 py-8">
-            <h2 className="text-2xl font-bold text-[#002D72] mb-4 text-center">Featured five-star Google reviews</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {featuredReviews.slice(3).map(review => <article key={review.name} className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm"><div className="text-amber-600" aria-label="5 out of 5 stars">★★★★★</div><p className="text-sm mt-2">“{review.text}”</p><p className="text-xs font-bold text-[#002D72] mt-2">— {review.name} · Google review</p></article>)}
-            </div>
-            <a className="block text-center text-sm underline text-[#002D72] mt-4" href="https://www.google.com/maps/search/?api=1&query=Bettar+Appliance+Master+Kensington+MD" target="_blank" rel="noopener noreferrer">See all reviews on Google</a>
-          </section>
+          
           <GoogleReviews />
         </div>
       </section>
