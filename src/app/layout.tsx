@@ -151,7 +151,7 @@ export default function RootLayout({
           {Array.from({length: 22}, (_, i) => <span key={i} style={{left: ((i * 37) % 100) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
         </div>
         <div className="bettar-holiday-shell pt-[60px] sm:pt-16">
-          <div className="bettar-holiday-garland" aria-hidden="true">{Array.from({length: 16}, (_, i) => <span key={i}>{["🌿","●","✦","🔔"][i % 4]}</span>)}</div>
+
           <aside className="bettar-holiday-banner" aria-label="Christmas at Bettar">
             <strong>🎄 Make Your Home Holiday Ready! 🎄</strong>
             Appliance sales, delivery, installation, haul-away and repair — your local experts since 1945.
