@@ -118,7 +118,24 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased overflow-x-hidden`}
         suppressHydrationWarning={true}
       >
+        <style>{`
+          .bettar-holiday-lights{display:flex;justify-content:space-around;position:fixed;top:0;left:0;right:0;height:12px;z-index:100;pointer-events:none;border-top:2px solid #165b33}
+          .bettar-holiday-lights i{width:8px;height:11px;border-radius:40% 40% 55% 55%;background:#d4af37;box-shadow:0 0 5px currentColor;color:#d4af37}
+          .bettar-holiday-lights i:nth-child(3n){background:#b51e32;color:#b51e32}
+          .bettar-holiday-lights i:nth-child(3n+1){background:#268b55;color:#268b55}
+          .bettar-holiday-banner{background:linear-gradient(110deg,#123b70,#165b33);color:white;text-align:center;padding:14px 16px;border-bottom:3px solid #d4af37;font-size:14px;line-height:1.5}
+          .bettar-holiday-banner strong{display:block;font-size:18px;color:#fff}
+          .bettar-holiday-banner a{color:white;text-decoration:underline;text-underline-offset:3px}
+        `}</style>
+        <div className="bettar-holiday-lights" aria-hidden="true">
+          {Array.from({length: 24}, (_, i) => <i key={i} />)}
+        </div>
         <div className="pt-[60px] sm:pt-16">
+          <aside className="bettar-holiday-banner" aria-label="Christmas at Bettar">
+            <strong>🎄 Make Your Home Holiday Ready! 🎄</strong>
+            Appliance sales, delivery, installation, haul-away and repair — your local experts since 1945.
+            {" "}<a href="tel:3019492500">Call 301-949-2500</a>
+          </aside>
           {children}
         </div>
         <BackToTop />
