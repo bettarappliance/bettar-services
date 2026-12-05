@@ -28,16 +28,15 @@ type BettarAppliance = {
 };
 
 export default function Home() {
-  const [heroReviews, setHeroReviews] = useState<{author_name:string; text:string; rating:number; author_url?:string}[]>([]);
-  const [heroReviewIndex, setHeroReviewIndex] = useState(0);
-  const [googleSummary, setGoogleSummary] = useState<{rating?:number; total?:number; sourceUrl?:string}>({});
-  useEffect(() => {
-    fetch("/api/google-reviews").then(r => r.json()).then(data => {
-      setHeroReviews((Array.isArray(data.reviews) ? data.reviews : []).filter((r: {rating:number; text:string}) => r.rating === 5 && r.text?.trim()));
-      setGoogleSummary(data);
-    }).catch(() => {});
-  }, []);
-  const heroReview = heroReviews[heroReviewIndex];
+  const featuredReviews = [
+    {name:"Beverly Wolov", text:"I first met Bettar 40 years ago. … I recommend them with complete confidence."},
+    {name:"S Dill", text:"Bettar Appliances is awesome. They got us scheduled for service for our dryer the next day."},
+    {name:"Nancy Louia", text:"The quoted price was exactly what was paid. I was very impressed with this company and would gladly use them again!"},
+    {name:"Mary Dalto", text:"He offered suggestions to keep our washer running efficiently. A very nice and knowledgeable technician."},
+    {name:"Jack Devilbiss", text:"He was very efficient, and the dryer is operating exactly as it should."},
+    {name:"Michael Diehl", text:"I was very pleased with Bettar for a washing machine repair."},
+    {name:"Julie Gold", text:"Travis was great and shared excellent tips with me. I’m always impressed with Bettar and grateful to know I can call them and they’ll get stuff working."},
+  ];
   // Carousel state
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   
@@ -327,19 +326,10 @@ export default function Home() {
                 Celebrate the season with appliances you can count on. Shop leading brands, arrange delivery, installation and old appliance haul-away, or schedule expert appliance repair.
               </p>
 
-              <aside className="rounded-xl border border-[#002D72]/15 bg-white p-4 shadow-sm max-w-xl" aria-label="Featured Google customer reviews">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="font-bold text-[#002D72] text-sm">Customer reviews on Google</span>
-                  {heroReview && <span className="text-amber-600 tracking-wider" aria-label="5 out of 5 stars">★★★★★</span>}
-                </div>
-                {heroReview ? <>
-                  <p className="mt-2 text-sm text-gray-700 line-clamp-3">{heroReview.text}</p>
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-gray-700">{heroReview.author_url ? <a href={heroReview.author_url} target="_blank" rel="noopener noreferrer">{heroReview.author_name}</a> : heroReview.author_name}</span>
-                    {heroReviews.length > 1 && <button type="button" onClick={() => setHeroReviewIndex(i => (i+1)%heroReviews.length)} className="text-xs font-semibold text-[#002D72] underline">Next review →</button>}
-                  </div>
-                </> : <p className="mt-1 text-sm text-gray-600">Discover what our customers say about Bettar.</p>}
-                <a href={googleSummary.sourceUrl || "https://www.google.com/maps/search/?api=1&query=Bettar+Appliance+Master+Kensington+MD"} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[#002D72] underline">{googleSummary.rating ? `${googleSummary.rating}/5 · ${googleSummary.total ?? ""} Google reviews · ` : ""}See all reviews on Google</a>
+              <aside className="rounded-xl border border-[#002D72]/15 bg-white p-3 shadow-sm max-w-xl" aria-label="Featured Google customer testimonial">
+                <div className="flex items-center justify-between gap-2"><span className="text-amber-600 tracking-wider" aria-label="5 out of 5 stars">★★★★★</span><span className="text-xs font-medium text-gray-500">Google review</span></div>
+                <p className="mt-1 text-sm text-gray-700">“{featuredReviews[0].text}”</p>
+                <p className="mt-1 text-xs font-bold text-[#002D72]">— {featuredReviews[0].name}</p>
               </aside>
               {/* Trust badges */}
               <div className="flex flex-wrap gap-3">
@@ -416,6 +406,13 @@ export default function Home() {
               </div>
 
               
+              <div className="absolute bottom-0 left-0 right-0 z-10 grid grid-cols-2 gap-2 sm:gap-3">
+                {featuredReviews.slice(1,3).map(review => <article key={review.name} className="rounded-xl bg-white border border-[#002D72]/15 shadow-lg p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-1"><span className="text-amber-600 text-sm" aria-label="5 out of 5 stars">★★★★★</span><span className="text-[10px] text-gray-500">Google review</span></div>
+                  <p className="text-xs sm:text-sm text-gray-700 mt-1">“{review.text}”</p>
+                  <p className="text-xs font-bold text-[#002D72] mt-1">— {review.name}</p>
+                </article>)}
+              </div>
               {/* ── Floating: Rating badges (top right) ── */}
               <div className="absolute top-4 right-0 sm:right-2 flex flex-col gap-2">
                 {/* Google */}
@@ -1888,6 +1885,13 @@ export default function Home() {
       {/* What Our Customers Say Section */}
       <section className="bg-[#F0F5FF] overflow-x-hidden overflow-y-hidden">
         <div className="max-w-7xl mx-auto px-6 overflow-x-hidden">
+          <section className="max-w-7xl mx-auto px-4 py-8">
+            <h2 className="text-2xl font-bold text-[#002D72] mb-4 text-center">Featured five-star Google reviews</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {featuredReviews.slice(3).map(review => <article key={review.name} className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm"><div className="text-amber-600" aria-label="5 out of 5 stars">★★★★★</div><p className="text-sm mt-2">“{review.text}”</p><p className="text-xs font-bold text-[#002D72] mt-2">— {review.name} · Google review</p></article>)}
+            </div>
+            <a className="block text-center text-sm underline text-[#002D72] mt-4" href="https://www.google.com/maps/search/?api=1&query=Bettar+Appliance+Master+Kensington+MD" target="_blank" rel="noopener noreferrer">See all reviews on Google</a>
+          </section>
           <GoogleReviews />
         </div>
       </section>
