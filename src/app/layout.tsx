@@ -137,7 +137,7 @@ export default function RootLayout({
           .bettar-holiday-footer strong{display:block;font-size:22px;margin-bottom:6px}
           .bettar-holiday-footer a{color:white;text-decoration:underline}
           .bettar-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.7}
-          .bettar-snow span{position:absolute;top:4px;left:var(--snow-desktop-position);transform:translateX(-50%);color:#fff;font-size:12px;line-height:1;animation:bettar-snowfall 13s linear infinite}
+          .bettar-snow span{position:absolute;top:4px;left:var(--snow-desktop-position);transform:translateX(-50%);color:#fff;font-size:12px;line-height:1;animation:bettar-snowfall var(--snow-mobile-duration) linear infinite}
           @media (max-width:767px){
             .bettar-snow span{left:var(--snow-mobile-position)}
             .bettar-snow span:nth-child(n+9){display:none}
@@ -146,6 +146,10 @@ export default function RootLayout({
           @keyframes bettar-snowfall{
             from{top:-16px;transform:translateX(-50%) rotate(0deg)}
             to{top:100%;transform:translateX(calc(-50% + 10px)) rotate(160deg)}
+          }
+          @media (min-width:768px) and (prefers-reduced-motion:no-preference){
+            .bettar-snow{position:fixed;z-index:101;opacity:.6}
+            .bettar-snow span{animation-duration:var(--snow-desktop-duration);color:#fff;text-shadow:0 0 2px #697e90}
           }
           @media (prefers-reduced-motion:reduce){.bettar-snow span{animation:none}}
           header a[href="/"]:first-child{position:relative}
@@ -170,7 +174,8 @@ export default function RootLayout({
                     "--snow-desktop-position": `${(i + 0.5) / 22 * 100}%`,
                     "--snow-mobile-position": `${(i + 0.5) / 8 * 100}%`,
                     animationDelay: `-${i * 1.7}s`,
-                    animationDuration: `${10 + i % 8}s`,
+                    "--snow-mobile-duration": `${10 + i % 8}s`,
+                    "--snow-desktop-duration": `${5 + i % 4}s`,
                   } as React.CSSProperties}
                 >
                   ❄
