@@ -80,8 +80,10 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "Store"],
+    "@id": "https://www.bettarservices.com/#organization",
+    "image": "https://www.bettarservices.com/appliancehero.png",
     "name": "Bettar Appliance Master",
-    "description": "Shop appliances at Bettar Appliance Master in Kensington, MD — appliance sales, delivery and installation on refrigerators, washers, dryers and more. Expert appliance repair, plus plumbing, handyman, renovation and home services serving Upper Northwest DC, Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Brookville, Gaithersburg, and Germantown, MD. Family-owned since 1945.",
+    "description": "Shop appliances at Bettar Appliance Master in Kensington, MD — appliance sales, delivery and installation on refrigerators, washers, dryers and more. Expert appliance repair, plus plumbing, handyman, renovation and home services serving Upper Northwest DC, Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Brookville, Gaithersburg, and Germantown, MD. Woman-owned and family-owned since 1945.",
     "url": "https://www.bettarservices.com",
     "telephone": "301-949-2500",
     "email": "info@bettarservices.com",
@@ -318,12 +320,13 @@ export default function Home() {
 
               <div className="inline-flex items-center gap-2 rounded-full bg-[#165b33] px-4 py-2 text-sm font-bold text-white">🎄 Christmas at Bettar · Since 1945</div>
               <p className="text-sm font-bold uppercase tracking-widest text-[#002D72]">Bettar Appliance Master</p>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+              <p className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
                 Make Your Home<br />
                 <span className="text-[#a51d2d]">Holiday Ready!</span>
-              </h1>
+              </p>
+              <h1 className="text-xl sm:text-2xl font-bold text-[#002D72]">Appliance Sales &amp; Repair in Kensington, MD</h1>
               <p className="text-gray-600 text-base sm:text-lg max-w-xl leading-relaxed">
-                Celebrate the season with appliances you can count on. Shop leading brands, arrange delivery, installation and old appliance haul-away, or schedule expert appliance repair.
+                Celebrate the season with appliances you can count on. Shop leading brands, arrange delivery, installation and old appliance haul-away, or schedule expert appliance repair in Montgomery County and Upper Northwest DC.
               </p>
 
 
@@ -394,7 +397,7 @@ export default function Home() {
               <div className="relative w-full max-w-2xl lg:max-w-full h-[280px] sm:h-[400px] lg:h-[580px]">
                 <Image
                   src="/appliancehero.png"
-                  alt="Stainless steel refrigerator, range, dishwasher, washer and microwave"
+                  alt="Stainless steel refrigerator, range, dishwasher, washer and microwave at Bettar Appliance Master"
                   fill
                   className="object-contain object-center lg:object-right drop-shadow-xl"
                   priority
@@ -2177,6 +2180,21 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bg-[#F4F7FF] py-10 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl font-bold text-[#002D72] mb-3">Appliance sales and repair: areas we serve</h2>
+          <p className="text-gray-700 mb-4">Visit our Kensington showroom or contact our local team for appliance repair, delivery and installation in Montgomery County and Upper Northwest DC. Contact us to confirm service availability at your address.</p>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-sm text-gray-700">
+            {["Kensington, MD","Bethesda, MD","Rockville, MD","Chevy Chase, MD","Potomac, MD","Olney, MD","Gaithersburg, MD","Germantown, MD","Brookeville, MD","Upper Northwest DC"].map(area => <li key={area}>{area}</li>)}
+          </ul>
+          <div className="flex flex-wrap gap-4 mt-5 text-sm font-semibold text-[#002D72]">
+            <Link href="/services/appliances" className="underline">Appliance repair services</Link>
+            <Link href="/appliances" className="underline">Shop appliances</Link>
+            <Link href="/service-pricing" className="underline">Repair and installation pricing</Link>
+            <Link href="/showroom" className="underline">Visit our Kensington showroom</Link>
+          </div>
+        </div>
+      </section>
       <Footer />
 
 
