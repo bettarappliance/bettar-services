@@ -133,10 +133,10 @@ export default function RootLayout({
           .bettar-holiday-footer{background:linear-gradient(110deg,#123b70,#165b33);color:#fff;text-align:center;padding:26px 16px;border-top:4px solid #d4af37}
           .bettar-holiday-footer strong{display:block;font-size:22px;margin-bottom:6px}
           .bettar-holiday-footer a{color:white;text-decoration:underline}
-          .bettar-snow{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
-          .bettar-snow span{position:absolute;top:-30px;color:#fff;text-shadow:0 0 3px #547b9d;font-size:18px;animation:bettar-fall 13s linear infinite}
-          @keyframes bettar-fall{to{transform:translate(45px,110vh) rotate(180deg)}}
-          @media(prefers-reduced-motion:reduce){.bettar-snow{display:none}}
+          .bettar-snow{position:fixed;top:0;left:0;right:0;height:12px;pointer-events:none;z-index:99;overflow:hidden;opacity:.25}
+          .bettar-snow span{position:absolute;top:-30px;color:#fff;font-size:10px;animation:bettar-fall 13s linear infinite}
+          @keyframes bettar-fall{to{transform:translate(8px,42px) rotate(180deg)}}
+          @media(max-width:767px),(prefers-reduced-motion:reduce){.bettar-snow{display:none}}
           header a[href="/"]:first-child{position:relative}
           header a[href="/"]:first-child:after{content:"";position:absolute;left:0;top:-8px;width:29px;height:18px;transform:rotate(-20deg);background:linear-gradient(to bottom,#c92132 0 75%,white 75%);border-radius:80% 15% 20% 15%;pointer-events:none}
           header a[href="/"]:first-child:before{content:"";position:absolute;left:23px;top:-10px;width:8px;height:8px;background:white;border-radius:50%;z-index:1;pointer-events:none}
@@ -145,7 +145,7 @@ export default function RootLayout({
           {Array.from({length: 24}, (_, i) => <i key={i} />)}
         </div>
         <div className="bettar-snow" aria-hidden="true">
-          {Array.from({length: 22}, (_, i) => <span key={i} style={{left: ((i * 37) % 100) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
+          {Array.from({length: 8}, (_, i) => <span key={i} style={{left: ((i * 37) % 100) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
         </div>
         <div className="bettar-holiday-shell pt-[60px] sm:pt-16">
 
