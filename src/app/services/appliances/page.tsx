@@ -83,7 +83,7 @@ export default function ApplianceServices() {
               Appliance Services
             </div>
             <h1 className="text-5xl md:text-6xl font-bold text-black mb-4">
-              Appliance Repair in Kensington, MD<br /><span className="text-[#002D72]">A clear next step.</span>
+              Appliance Repair in Kensington &amp; Bethesda, MD
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               From a refrigerator that will not cool to a washer that will not drain, Bettar helps you understand the problem and decide whether to repair or replace. Serving Montgomery County and Upper Northwest DC. Appointment timing is subject to availability. Call <a href="tel:301-949-2500" className="text-[#002D72] font-semibold hover:underline">301-949-2500</a>.
@@ -93,7 +93,7 @@ export default function ApplianceServices() {
                 href="/request-service"
                 className="rounded-xl bg-[#002D72] px-6 py-3 font-bold text-white hover:bg-[#002459] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#002D72]"
               >
-                Book Appliance Repair
+                Request Appliance Repair
               </Link>
               <a
                 href="tel:301-949-2500"
@@ -469,7 +469,7 @@ export default function ApplianceServices() {
               href="/request-service"
               className="inline-block bg-[#D32F2F] text-white px-8 py-4 rounded-lg hover:bg-[#B71C1C] transition-colors font-semibold text-lg"
             >
-              Schedule Service
+              Request Service
             </Link>
             <a 
               href="tel:301-949-2500"
@@ -481,7 +481,7 @@ export default function ApplianceServices() {
         </div>
       </section>
 
-      <section className="bg-[#EEF4FF] py-14"><div className="max-w-7xl mx-auto px-6"><h2 className="text-3xl font-bold text-gray-900">Repair it when it makes sense. Replace it when it does not.</h2><p className="mt-4 max-w-3xl text-gray-600">Get a diagnosis and an estimate before authorizing repair work. Bettar uses Appliance Blue Book flat-rate repair pricing. If replacement is the better choice, ask our sales team about an appliance, delivery, installation and haul-away. The diagnostic credit applies to an approved repair, not a new appliance purchase.</p><div className="mt-6 flex flex-wrap gap-4"><Link href="/request-service" className="rounded-xl bg-[#002D72] px-6 py-3 text-white font-bold">Schedule Repair</Link><Link href="/appliances" className="rounded-xl border border-[#002D72] px-6 py-3 text-[#002D72] font-bold">Shop replacements</Link></div></div></section>
+      <section className="bg-[#EEF4FF] py-14"><div className="max-w-7xl mx-auto px-6"><h2 className="text-3xl font-bold text-gray-900">Repair it when it makes sense. Replace it when it does not.</h2><p className="mt-4 max-w-3xl text-gray-600">Get a diagnosis and an estimate before authorizing repair work. Bettar uses Appliance Blue Book flat-rate repair pricing. If replacement is the better choice, ask our sales team about an appliance, delivery, installation and haul-away. The diagnostic credit applies to an approved repair, not a new appliance purchase.</p><div className="mt-6 flex flex-wrap gap-4"><Link href="/request-service" className="rounded-xl bg-[#002D72] px-6 py-3 text-white font-bold">Request Repair</Link><Link href="/appliances" className="rounded-xl border border-[#002D72] px-6 py-3 text-[#002D72] font-bold">Shop replacements</Link></div></div></section>
       <section className="max-w-5xl mx-auto px-6 py-8">
         <h2 className="text-2xl font-bold text-[#002D72] mb-3">Repair or replace your appliance?</h2>
         <p className="text-gray-700 mb-4">Our local team can help you understand repair costs or explore replacement appliances with delivery, installation and haul-away.</p>
