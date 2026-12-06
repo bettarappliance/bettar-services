@@ -32,8 +32,8 @@ export default function Home() {
     {name:"Beverly Wolov", text:"I first met Bettar 40 years ago. … I recommend them with complete confidence."},
     {name:"S Dill", text:"Bettar Appliances is awesome. They got us scheduled for service for our dryer the next day."},
     {name:"Nancy Louia", text:"The quoted price was exactly what was paid. I was very impressed with this company and would gladly use them again!"},
-    {name:"Mary Dalto", text:"[Marc] offered suggestions to keep our washer running efficiently. A very nice and knowledgeable technician."},
-    {name:"Jack Devilbiss", text:"[Ahmad] was very efficient, and the dryer is operating exactly as it should."},
+    {name:"Mary Dalto", text:"Marc offered suggestions to keep our washer running efficiently. A very nice and knowledgeable technician."},
+    {name:"Jack Devilbiss", text:"Ahmad was very efficient, and the dryer is operating exactly as it should."},
     {name:"Michael Diehl", text:"I was very pleased with Bettar for a washing machine repair."},
     {name:"Julie Gold", text:"Travis was great and shared excellent tips with me. I’m always impressed with Bettar and grateful to know I can call them and they’ll get stuff working."},
   ];
@@ -310,8 +310,8 @@ export default function Home() {
           style={{ backgroundImage: 'radial-gradient(circle, #002D72 1px, transparent 1px)', backgroundSize: '32px 32px' }}
         />
 
-        <div className="relative z-10 max-w-[1680px] mx-auto px-4 sm:px-8 py-6 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1fr_1fr_300px] gap-5 xl:gap-6 items-center">
+        <div className="relative z-10 max-w-[1740px] mx-auto px-4 sm:px-8 py-6 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_300px] gap-5 xl:gap-6 items-center">
 
             {/* ── Left: copy ── */}
             <div className="space-y-4">
@@ -390,7 +390,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#002D72]/8 to-transparent rounded-3xl blur-2xl pointer-events-none" />
 
               {/* Appliance hero image — taller box = larger object-contain render */}
-              <div className="relative w-full max-w-2xl lg:max-w-full h-[420px] sm:h-[460px] lg:h-[580px]">
+              <div className="relative w-full max-w-2xl lg:max-w-full h-[280px] sm:h-[400px] lg:h-[580px]">
                 <Image
                   src="/appliancehero.png"
                   alt="Stainless steel refrigerator, range, dishwasher, washer and microwave"
@@ -403,9 +403,9 @@ export default function Home() {
 
               
               {/* ── Floating: Rating badges (top right) ── */}
-              <div className="absolute top-4 right-0 sm:right-2 flex flex-col gap-2">
+              <div className="absolute top-0 right-0 sm:top-4 sm:right-2 flex flex-col gap-2">
                 {/* Google */}
-                <div className="bg-[#002D72] border border-gray-200 rounded-2xl px-8 py-3 shadow-md">
+                <div className="bg-[#002D72] border border-gray-200 rounded-2xl px-3 sm:px-8 py-2 sm:py-3 shadow-md">
                   <div className="flex items-center gap-1.5 mb-0.5">
                     <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none">
                       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -420,12 +420,12 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <aside className="lg:col-span-2 xl:col-span-1 self-start grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2" aria-label="Featured five-star Google testimonials">
+            <aside className="lg:col-span-2 xl:col-span-1 self-start min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3 xl:gap-2 xl:relative xl:left-3" aria-label="Featured five-star Google testimonials">
               <h2 className="sm:col-span-2 xl:col-span-1 text-sm font-bold text-[#002D72]">What our customers say</h2>
               {featuredReviews.map(review => <article key={review.name} className="rounded-lg bg-white border border-[#002D72]/15 shadow-sm px-3 py-2">
-                <div className="flex items-center justify-between gap-1"><span className="text-amber-600 text-xs tracking-wide" aria-label="5 out of 5 stars">★★★★★</span><span className="text-[10px] text-gray-500">Google review</span></div>
-                <p className="text-xs leading-snug text-gray-700 mt-1">“{review.text}”</p>
-                <p className="text-[11px] font-bold text-[#002D72] mt-1">— {review.name}</p>
+                <div className="flex items-center justify-between gap-1"><span className="text-amber-600 text-xs tracking-wide" aria-label="5 out of 5 stars">★★★★★</span><span className="text-[10px] text-gray-500">{review.name === "Mary Dalto" || review.name === "Jack Devilbiss" ? "Google review · adapted" : "Google review"}</span></div>
+                <p className="text-sm xl:text-xs leading-relaxed xl:leading-snug text-gray-700 mt-1 break-words">{review.name === "Mary Dalto" || review.name === "Jack Devilbiss" ? review.text : `“${review.text}”`}</p>
+                <p className="text-xs xl:text-[11px] font-bold text-[#002D72] mt-1">— {review.name}</p>
               </article>)}
             </aside>
           </div>
