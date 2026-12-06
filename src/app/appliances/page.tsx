@@ -629,7 +629,8 @@ export default function Appliances() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-black mb-4">
-              Best Appliance Stores Near Me? <span className="text-[#002D72]">Bettar Appliance in Kensington, MD</span>
+              Best Appliance Stores Near Me?{" "}
+              <span className="block text-[#002D72]">Bettar Appliance in Kensington, MD</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Looking for the best appliance stores near me? Bettar Appliance in Kensington, MD is your trusted local appliance store serving Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Gaithersburg, and Germantown. Family-owned since 1945, we offer quality appliances, expert installation, and reliable repair services.
