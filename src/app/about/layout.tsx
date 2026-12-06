@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | Family-Owned Since 1945 | Bettar Appliance Master",
-  description: "Learn about Bettar Appliance Master — a family-owned appliance store and home services company serving Upper Northwest DC, Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Gaithersburg, and Germantown, MD since 1945. Shop appliances first, with expert repair and trusted home services.",
+  title: "Woman-Owned Family Business Since 1945",
+  description: "Meet Bettar Appliance Master, a woman-owned, family-owned appliance store and repair business serving Kensington and surrounding communities since 1945.",
   alternates: {
     canonical: "https://www.bettarservices.com/about",
   },
   openGraph: {
-    title: "About Us | Family-Owned Since 1945 | Bettar Appliance Master",
-    description: "Learn about Bettar Appliance Master — a family-owned appliance store and home services company serving Upper Northwest DC, Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Gaithersburg, and Germantown, MD since 1945.",
+    title: "Woman-Owned Family Business Since 1945",
+    description: "Meet Bettar Appliance Master, a woman-owned, family-owned appliance store and repair business serving Kensington and surrounding communities since 1945.",
     url: "https://www.bettarservices.com/about",
     siteName: "Bettar Appliance Master",
     locale: "en_US",
