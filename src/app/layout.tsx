@@ -136,7 +136,7 @@ export default function RootLayout({
           .bettar-snow{position:fixed;top:0;left:0;right:0;height:12px;pointer-events:none;z-index:99;overflow:hidden;opacity:.25}
           .bettar-snow span{position:absolute;top:-30px;color:#fff;font-size:10px;animation:bettar-fall 13s linear infinite}
           @keyframes bettar-fall{to{transform:translate(8px,42px) rotate(180deg)}}
-          @media(max-width:767px),(prefers-reduced-motion:reduce){.bettar-snow{display:none}}
+          @media(max-width:767px){.bettar-snow{height:12px;opacity:.25}.bettar-snow span{font-size:10px}} @media(prefers-reduced-motion:reduce){.bettar-snow{display:none}}
           header a[href="/"]:first-child{position:relative}
           header a[href="/"]:first-child:after{content:"";position:absolute;left:0;top:-8px;width:29px;height:18px;transform:rotate(-20deg);background:linear-gradient(to bottom,#c92132 0 75%,white 75%);border-radius:80% 15% 20% 15%;pointer-events:none}
           header a[href="/"]:first-child:before{content:"";position:absolute;left:23px;top:-10px;width:8px;height:8px;background:white;border-radius:50%;z-index:1;pointer-events:none}
