@@ -32,8 +32,8 @@ export default function Home() {
     {name:"Beverly Wolov", text:"I first met Bettar 40 years ago. … I recommend them with complete confidence."},
     {name:"S Dill", text:"Bettar Appliances is awesome. They got us scheduled for service for our dryer the next day."},
     {name:"Nancy Louia", text:"The quoted price was exactly what was paid. I was very impressed with this company and would gladly use them again!"},
-    {name:"Mary Dalto", text:"He offered suggestions to keep our washer running efficiently. A very nice and knowledgeable technician."},
-    {name:"Jack Devilbiss", text:"He was very efficient, and the dryer is operating exactly as it should."},
+    {name:"Mary Dalto", text:"[Marc] offered suggestions to keep our washer running efficiently. A very nice and knowledgeable technician."},
+    {name:"Jack Devilbiss", text:"[Ahmad] was very efficient, and the dryer is operating exactly as it should."},
     {name:"Michael Diehl", text:"I was very pleased with Bettar for a washing machine repair."},
     {name:"Julie Gold", text:"Travis was great and shared excellent tips with me. I’m always impressed with Bettar and grateful to know I can call them and they’ll get stuff working."},
   ];
