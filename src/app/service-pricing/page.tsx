@@ -206,6 +206,7 @@ export default function ServicePricing() {
       <section className="py-16 bg-[#002D72]">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Ready to schedule a repair?</h2>
+          <p className="mb-6 text-white">See which <Link href="/services/appliances" className="font-semibold underline">appliances we repair</Link> and what to expect during a diagnostic visit.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/request-service"

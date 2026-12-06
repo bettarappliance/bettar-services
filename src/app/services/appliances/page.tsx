@@ -83,7 +83,7 @@ export default function ApplianceServices() {
               Appliance Services
             </div>
             <h1 className="text-5xl md:text-6xl font-bold text-black mb-4">
-              Appliance Repair in Kensington, MD<br /><span className="text-[#002D72]">A clear next step.</span>
+              Appliance Repair in Kensington &amp; Bethesda, MD
             </h1>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               From a refrigerator that will not cool to a washer that will not drain, Bettar helps you understand the problem and decide whether to repair or replace. Serving Montgomery County and Upper Northwest DC. Appointment timing is subject to availability. Call <a href="tel:301-949-2500" className="text-[#002D72] font-semibold hover:underline">301-949-2500</a>.
@@ -93,7 +93,7 @@ export default function ApplianceServices() {
                 href="/request-service"
                 className="rounded-xl bg-[#002D72] px-6 py-3 font-bold text-white hover:bg-[#002459] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#002D72]"
               >
-                Book Appliance Repair
+                Request Appliance Repair
               </Link>
               <a
                 href="tel:301-949-2500"
@@ -211,7 +211,7 @@ export default function ApplianceServices() {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Refrigerator Repair */}
-            <div className="bg-white p-8 rounded-lg shadow-md">
+            <div id="refrigerator-repair" className="bg-white p-8 rounded-lg shadow-md">
               <div className="w-12 h-12 bg-[#002D72] rounded-full flex items-center justify-center mb-4">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
@@ -221,7 +221,7 @@ export default function ApplianceServices() {
                 Refrigerator Repair
               </h3>
               <p className="text-gray-600 mb-4">
-                Expert refrigerator repair for all brands. We fix cooling issues, ice maker problems, water leaks, compressor issues, and more.
+                We diagnose refrigerators that run but stay warm, freezers that build up frost, and ice makers that stop making ice. If the refrigerator is leaking, tell us where you see water and whether the leak is constant or starts when the dispenser or ice maker runs.
               </p>
               <ul className="space-y-2 text-gray-700">
                 <li>• Cooling system repair</li>
@@ -233,7 +233,7 @@ export default function ApplianceServices() {
             </div>
 
             {/* Washer & Dryer Repair */}
-            <div className="bg-white p-8 rounded-lg shadow-md">
+            <div id="washer-dryer-repair" className="bg-white p-8 rounded-lg shadow-md">
               <div className="w-12 h-12 bg-[#002D72] rounded-full flex items-center justify-center mb-4">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
@@ -243,7 +243,7 @@ export default function ApplianceServices() {
                 Washer & Dryer Repair
               </h3>
               <p className="text-gray-600 mb-4">
-                Professional washer and dryer repair services. We fix spinning issues, drainage problems, heating elements, and more.
+                We diagnose washers that stop mid-cycle, leave water in the drum, or won&apos;t spin. We also service dryers that tumble without heat or take multiple cycles to dry a load. Include the model number and any error code when you request service.
               </p>
               <ul className="space-y-2 text-gray-700">
                 <li>• Washer drum repair</li>
@@ -378,14 +378,9 @@ export default function ApplianceServices() {
                 Bethesda Appliance Repair Services
               </h3>
               <p className="text-gray-600 mb-4">
-                Professional appliance repair services in Bethesda, MD. Whether you need refrigerator repair, washer service, or dishwasher maintenance, our experienced team delivers quality workmanship. We also provide commercial appliance repair services for businesses in Bethesda.
+                Need <Link href="#refrigerator-repair" className="font-semibold text-[#002D72] underline">refrigerator repair in Bethesda</Link> or help with a <Link href="#washer-dryer-repair" className="font-semibold text-[#002D72] underline">washer or dryer</Link>? Tell us which appliance is affected, what it is doing, and your Bethesda ZIP code. We&apos;ll confirm appointment availability and provide a repair estimate after diagnosis.
               </p>
-              <ul className="space-y-2 text-gray-700">
-                <li>• Local appliance repair Bethesda</li>
-                <li>• Commercial appliance service</li>
-                <li>• Emergency appliance repair</li>
-                <li>• Preventive maintenance programs</li>
-              </ul>
+              <p className="text-gray-600">We also provide commercial appliance repair for Bethesda businesses.</p>
             </div>
           </div>
         </div>
@@ -469,7 +464,7 @@ export default function ApplianceServices() {
               href="/request-service"
               className="inline-block bg-[#D32F2F] text-white px-8 py-4 rounded-lg hover:bg-[#B71C1C] transition-colors font-semibold text-lg"
             >
-              Schedule Service
+              Request Service
             </Link>
             <a 
               href="tel:301-949-2500"
@@ -481,7 +476,7 @@ export default function ApplianceServices() {
         </div>
       </section>
 
-      <section className="bg-[#EEF4FF] py-14"><div className="max-w-7xl mx-auto px-6"><h2 className="text-3xl font-bold text-gray-900">Repair it when it makes sense. Replace it when it does not.</h2><p className="mt-4 max-w-3xl text-gray-600">Get a diagnosis and an estimate before authorizing repair work. Bettar uses Appliance Blue Book flat-rate repair pricing. If replacement is the better choice, ask our sales team about an appliance, delivery, installation and haul-away. The diagnostic credit applies to an approved repair, not a new appliance purchase.</p><div className="mt-6 flex flex-wrap gap-4"><Link href="/request-service" className="rounded-xl bg-[#002D72] px-6 py-3 text-white font-bold">Schedule Repair</Link><Link href="/appliances" className="rounded-xl border border-[#002D72] px-6 py-3 text-[#002D72] font-bold">Shop replacements</Link></div></div></section>
+      <section className="bg-[#EEF4FF] py-14"><div className="max-w-7xl mx-auto px-6"><h2 className="text-3xl font-bold text-gray-900">Repair it when it makes sense. Replace it when it does not.</h2><p className="mt-4 max-w-3xl text-gray-600">Get a diagnosis and an estimate before authorizing repair work. Bettar uses Appliance Blue Book flat-rate repair pricing. If replacement is the better choice, ask our sales team about an appliance, delivery, installation and haul-away. The diagnostic credit applies to an approved repair, not a new appliance purchase.</p><div className="mt-6 flex flex-wrap gap-4"><Link href="/request-service" className="rounded-xl bg-[#002D72] px-6 py-3 text-white font-bold">Request Repair</Link><Link href="/appliances" className="rounded-xl border border-[#002D72] px-6 py-3 text-[#002D72] font-bold">Shop replacements</Link></div></div></section>
       <section className="max-w-5xl mx-auto px-6 py-8">
         <h2 className="text-2xl font-bold text-[#002D72] mb-3">Repair or replace your appliance?</h2>
         <p className="text-gray-700 mb-4">Our local team can help you understand repair costs or explore replacement appliances with delivery, installation and haul-away.</p>

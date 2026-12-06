@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { DIAGNOSTIC_FEE_LABEL } from "@/lib/pricing";
+
+const title = "Appliance Repair in Kensington & Bethesda, MD | Bettar";
+const description = `Request refrigerator, washer, dryer or dishwasher repair. Bettar credits the ${DIAGNOSTIC_FEE_LABEL} diagnostic fee toward an approved repair.`;
 
 export const metadata: Metadata = {
-  title: "Appliance Repair in Kensington & Bethesda, MD",
-  description: "Local refrigerator, washer, dryer, dishwasher and oven repair in Montgomery County and Upper Northwest DC. Schedule service with Bettar.",
+  title: { absolute: title },
+  description,
   alternates: {
     canonical: "https://www.bettarservices.com/services/appliances",
   },
   openGraph: {
-    title: "Appliance Repair in Kensington & Bethesda, MD",
-    description: "Local refrigerator, washer, dryer, dishwasher and oven repair in Montgomery County and Upper Northwest DC. Schedule service with Bettar.",
+    title,
+    description,
     url: "https://www.bettarservices.com/services/appliances",
     siteName: "Bettar Appliance Master",
     locale: "en_US",
