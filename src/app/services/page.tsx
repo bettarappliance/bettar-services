@@ -123,11 +123,11 @@ export default function Services() {
                 </div>
               </div>
               <div className="p-6 pt-10">
-                <h3 className="text-xl font-bold text-[#002D72] mb-3">Appliances Services</h3>
+                <h3 className="text-xl font-bold text-[#002D72] mb-3">Appliance Repair</h3>
                 <p className="text-gray-600 mb-4">
-                  Expert appliance repair, sales, and maintenance services. We service all major brands and offer same-day service.
+                  Refrigerator, washer, dryer, dishwasher and oven repair in Kensington, Bethesda and nearby communities.
                 </p>
-                <Link href="/services/appliances" className="text-[#002D72] font-bold hover:underline inline-block">Learn More →</Link>
+                <Link href="/services/appliances" className="text-[#002D72] font-bold hover:underline inline-block">Explore appliance repair services →</Link>
               </div>
             </div>
           </div>
