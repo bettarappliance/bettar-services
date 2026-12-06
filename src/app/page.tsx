@@ -28,6 +28,15 @@ type BettarAppliance = {
 };
 
 export default function Home() {
+  const featuredReviews = [
+    {name:"Beverly Wolov", text:"I first met Bettar 40 years ago. … I recommend them with complete confidence."},
+    {name:"S Dill", text:"Bettar Appliances is awesome. They got us scheduled for service for our dryer the next day."},
+    {name:"Nancy Louia", text:"The quoted price was exactly what was paid. I was very impressed with this company and would gladly use them again!"},
+    {name:"Mary Dalto", text:"Marc offered suggestions to keep our washer running efficiently. A very nice and knowledgeable technician."},
+    {name:"Jack Devilbiss", text:"Ahmad was very efficient, and the dryer is operating exactly as it should."},
+    {name:"Michael Diehl", text:"I was very pleased with Bettar for a washing machine repair."},
+    {name:"Julie Gold", text:"Travis was great and shared excellent tips with me. I’m always impressed with Bettar and grateful to know I can call them and they’ll get stuff working."},
+  ];
   // Carousel state
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   
@@ -71,8 +80,10 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "Store"],
+    "@id": "https://www.bettarservices.com/#organization",
+    "image": "https://www.bettarservices.com/appliancehero.png",
     "name": "Bettar Appliance Master",
-    "description": "Shop appliances at Bettar Appliance Master in Kensington, MD — appliance sales, delivery and installation on refrigerators, washers, dryers and more. Expert appliance repair, plus plumbing, handyman, renovation and home services serving Upper Northwest DC, Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Brookville, Gaithersburg, and Germantown, MD. Family-owned since 1945.",
+    "description": "Shop appliances at Bettar Appliance Master in Kensington, MD — appliance sales, delivery and installation on refrigerators, washers, dryers and more. Expert appliance repair, plus plumbing, handyman, renovation and home services serving Upper Northwest DC, Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Brookville, Gaithersburg, and Germantown, MD. Woman-owned and family-owned since 1945.",
     "url": "https://www.bettarservices.com",
     "telephone": "301-949-2500",
     "email": "info@bettarservices.com",
@@ -291,7 +302,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-white">
         {/* Subtle light-blue gradient wash */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#EEF4FF] via-white to-white" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#E1F0E6] via-white to-[#FBE9E7]" />
         {/* Soft radial glow — top right */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#002D72] opacity-[0.07] rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#1e3a8a] opacity-[0.04] rounded-full blur-3xl pointer-events-none" />
@@ -301,21 +312,25 @@ export default function Home() {
           style={{ backgroundImage: 'radial-gradient(circle, #002D72 1px, transparent 1px)', backgroundSize: '32px 32px' }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-8 py-16 sm:py-20 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div className="relative z-10 max-w-[1740px] mx-auto px-4 sm:px-8 py-6 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_300px] gap-5 xl:gap-6 items-center">
 
             {/* ── Left: copy ── */}
-            <div className="space-y-7">
+            <div className="space-y-4">
 
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#165b33] px-4 py-2 text-sm font-bold text-white">🎄 Christmas at Bettar · Since 1945</div>
               <p className="text-sm font-bold uppercase tracking-widest text-[#002D72]">Bettar Appliance Master</p>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
-                Appliance Sales<br />
-                <span className="text-[#002D72]">Repair, Delivery<br />&amp; Installation</span>
-              </h1>
+              <p className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+                Make Your Home<br />
+                <span className="text-[#a51d2d]">Holiday Ready!</span>
+              </p>
+              <h1 className="text-xl sm:text-2xl font-bold text-[#002D72]">Appliance Sales &amp; Repair in Kensington, MD</h1>
               <p className="text-gray-600 text-base sm:text-lg max-w-xl leading-relaxed">
-                Your local appliance company since 1945. Shop leading brands, get professional delivery and installation, and count on Bettar when your appliances need service.
+                Celebrate the season with appliances you can count on. Shop leading brands, arrange delivery, installation and old appliance haul-away, or schedule expert appliance repair in Montgomery County and Upper Northwest DC.
               </p>
 
+
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#002D72]/20 bg-white px-4 py-2 text-sm font-bold text-[#002D72]"><span aria-hidden="true">✦</span> Woman-owned · Family-owned · Since 1945</div>
               {/* Trust badges */}
               <div className="flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-sm">
@@ -345,6 +360,12 @@ export default function Home() {
                 </a>
               </div>
 
+              <div className="rounded-xl border border-[#d4af37] bg-[#fffaf0] p-4">
+                <p className="font-bold text-[#165b33]">🎁 The Bettar Holiday Advantage</p>
+                <div className="mt-2 grid grid-cols-2 gap-2 text-sm font-medium text-gray-800">
+                  <span>🚚 Delivery</span><span>🔧 Installation</span><span>📦 Haul-away</span><span>🛠 After-sales support</span>
+                </div>
+              </div>
               {/* Diagnostic fee */}
               <DiagnosticFeeNotice className="max-w-xl" />
 
@@ -373,20 +394,22 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#002D72]/8 to-transparent rounded-3xl blur-2xl pointer-events-none" />
 
               {/* Appliance hero image — taller box = larger object-contain render */}
-              <div className="relative w-full max-w-2xl lg:max-w-full h-[420px] sm:h-[460px] lg:h-[580px]">
+              <div className="relative w-full max-w-2xl lg:max-w-full h-[280px] sm:h-[400px] lg:h-[580px]">
                 <Image
                   src="/appliancehero.png"
-                  alt="Stainless steel refrigerator, range, dishwasher, washer and microwave"
+                  alt="Stainless steel refrigerator, range, dishwasher, washer and microwave at Bettar Appliance Master"
                   fill
                   className="object-contain object-center lg:object-right drop-shadow-xl"
                   priority
                 />
+                
               </div>
 
+              
               {/* ── Floating: Rating badges (top right) ── */}
-              <div className="absolute top-4 right-0 sm:right-2 flex flex-col gap-2">
+              <div className="absolute top-0 right-0 sm:top-4 sm:right-2 flex flex-col gap-2">
                 {/* Google */}
-                <div className="bg-[#002D72] border border-gray-200 rounded-2xl px-8 py-3 shadow-md">
+                <div className="bg-[#002D72] border border-gray-200 rounded-2xl px-3 sm:px-8 py-2 sm:py-3 shadow-md">
                   <div className="flex items-center gap-1.5 mb-0.5">
                     <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none">
                       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
@@ -401,6 +424,14 @@ export default function Home() {
                 </div>
               </div>
             </div>
+            <aside className="lg:col-span-2 xl:col-span-1 self-start min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3 xl:gap-2 xl:relative xl:left-3" aria-label="Featured five-star Google testimonials">
+              <h2 className="sm:col-span-2 xl:col-span-1 text-sm font-bold text-[#002D72]">What our customers say</h2>
+              {featuredReviews.map(review => <article key={review.name} className="rounded-lg bg-white border border-[#002D72]/15 shadow-sm px-3 py-2">
+                <div className="flex items-center justify-between gap-1"><span className="text-amber-600 text-xs tracking-wide" aria-label="5 out of 5 stars">★★★★★</span><span className="text-[10px] text-gray-500">{review.name === "Mary Dalto" || review.name === "Jack Devilbiss" ? "Google review · adapted" : "Google review"}</span></div>
+                <p className="text-sm xl:text-xs leading-relaxed xl:leading-snug text-gray-700 mt-1 break-words">{review.name === "Mary Dalto" || review.name === "Jack Devilbiss" ? review.text : `“${review.text}”`}</p>
+                <p className="text-xs xl:text-[11px] font-bold text-[#002D72] mt-1">— {review.name}</p>
+              </article>)}
+            </aside>
           </div>
 
           {/* Scroll nudge */}
@@ -1855,6 +1886,7 @@ export default function Home() {
       {/* What Our Customers Say Section */}
       <section className="bg-[#F0F5FF] overflow-x-hidden overflow-y-hidden">
         <div className="max-w-7xl mx-auto px-6 overflow-x-hidden">
+          
           <GoogleReviews />
         </div>
       </section>
@@ -2148,6 +2180,21 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bg-[#F4F7FF] py-10 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl font-bold text-[#002D72] mb-3">Appliance sales and repair: areas we serve</h2>
+          <p className="text-gray-700 mb-4">Visit our Kensington showroom or contact our local team for appliance repair, delivery and installation in Montgomery County and Upper Northwest DC. Contact us to confirm service availability at your address.</p>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-sm text-gray-700">
+            {["Kensington, MD","Bethesda, MD","Rockville, MD","Chevy Chase, MD","Potomac, MD","Olney, MD","Gaithersburg, MD","Germantown, MD","Brookeville, MD","Upper Northwest DC"].map(area => <li key={area}>{area}</li>)}
+          </ul>
+          <div className="flex flex-wrap gap-4 mt-5 text-sm font-semibold text-[#002D72]">
+            <Link href="/services/appliances" className="underline">Appliance repair services</Link>
+            <Link href="/appliances" className="underline">Shop appliances</Link>
+            <Link href="/service-pricing" className="underline">Repair and installation pricing</Link>
+            <Link href="/showroom" className="underline">Visit our Kensington showroom</Link>
+          </div>
+        </div>
+      </section>
       <Footer />
 
 

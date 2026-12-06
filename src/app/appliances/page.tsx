@@ -291,9 +291,11 @@ export default function Appliances() {
       <Header />
 
       {/* Hero Section */}
-      <section className="py-8 sm:py-10 md:py-14 bg-[#F4F7FF]">
+      <section className="py-8 sm:py-10 md:py-14 bg-gradient-to-br from-[#edf5ed] via-white to-[#fff0ed]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-4xl mx-auto">
+            
+            <p className="mb-2 text-sm font-bold uppercase tracking-widest text-[#a51d2d]">Give your home a Christmas upgrade</p>
             <p className="inline-block text-xs sm:text-sm font-semibold text-[#002D72] uppercase tracking-wider mb-3 sm:mb-4 px-3 py-1 rounded-full bg-white/80 border border-[#002D72]/20 shadow-sm">
               Bettar Appliance Master · Kensington showroom
             </p>
