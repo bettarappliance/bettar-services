@@ -155,6 +155,9 @@ export default function RootLayout({
             .bettar-snow{opacity:.5}
             .bettar-snow span{text-shadow:0 0 2px #737373}
           }
+          @media (min-width:768px){
+            .bettar-snow span{color:#e0efff;animation-duration:calc(var(--snow-duration) + 1s)}
+          }
           @media (prefers-reduced-motion:reduce){.bettar-snow span{animation:none}}
           header a[href="/"]:first-child{position:relative}
           header a[href="/"]:first-child:after{content:"";position:absolute;left:0;top:-8px;width:29px;height:18px;transform:rotate(-20deg);background:linear-gradient(to bottom,#c92132 0 75%,white 75%);border-radius:80% 15% 20% 15%;pointer-events:none}
