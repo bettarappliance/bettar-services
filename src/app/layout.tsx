@@ -117,10 +117,13 @@ export default function RootLayout({
         suppressHydrationWarning={true}
       >
         <style>{`
-          .bettar-holiday-lights{display:flex;justify-content:space-around;position:fixed;top:0;left:0;right:0;height:12px;z-index:100;pointer-events:none;border-top:2px solid #165b33}
-          .bettar-holiday-lights i{width:8px;height:11px;border-radius:40% 40% 55% 55%;background:#d4af37;box-shadow:0 0 5px currentColor;color:#d4af37}
-          .bettar-holiday-lights i:nth-child(3n){background:#b51e32;color:#b51e32}
-          .bettar-holiday-lights i:nth-child(3n+1){background:#268b55;color:#268b55}
+          .bettar-holly-trim{display:flex;justify-content:space-around;align-items:center;position:fixed;inset:0 0 auto;height:18px;z-index:100;pointer-events:none;background:#143e2c;box-shadow:inset 0 -1px #bc9b50}
+          .bettar-holly-sprig{position:relative;display:block;width:26px;height:15px}
+          .bettar-holly-sprig::before,.bettar-holly-sprig::after{content:"";position:absolute;top:3px;width:12px;height:9px;background:#6fa578;clip-path:polygon(0 50%,18% 32%,20% 8%,45% 22%,58% 0,74% 27%,100% 50%,74% 73%,58% 100%,45% 78%,20% 92%,18% 68%)}
+          .bettar-holly-sprig::before{left:1px;transform:rotate(24deg)}
+          .bettar-holly-sprig::after{right:1px;transform:rotate(-24deg)}
+          .bettar-holly-berry{position:absolute;z-index:1;top:7px;left:11px;width:4px;height:4px;border-radius:50%;background:#e56a6f;box-shadow:3px 2px #c94151,-2px 2px #c94151}
+          @media (max-width:767px){.bettar-holly-sprig:nth-child(even){display:none}}
           .bettar-holiday-banner{background:linear-gradient(110deg,#123b70,#165b33);color:white;text-align:center;padding:14px 16px;border-bottom:3px solid #d4af37;font-size:14px;line-height:1.5}
           .bettar-holiday-banner strong{display:block;font-size:18px;color:#fff}
           .bettar-holiday-banner{position:relative;z-index:1;padding:22px 16px;background:linear-gradient(110deg,#123b70,#165b33,#8c2330)}
@@ -139,6 +142,7 @@ export default function RootLayout({
           @media (max-width:767px){
             .bettar-snow{position:absolute;top:1px;height:20px;opacity:.85}
             .bettar-snow span{top:3px;font-size:12px;line-height:1;animation-name:bettar-snow-drift}
+            .bettar-holiday-banner{padding-top:26px}
           }
           @keyframes bettar-snow-drift{
             0%,100%{transform:translateY(0)}
@@ -149,14 +153,18 @@ export default function RootLayout({
           header a[href="/"]:first-child:after{content:"";position:absolute;left:0;top:-8px;width:29px;height:18px;transform:rotate(-20deg);background:linear-gradient(to bottom,#c92132 0 75%,white 75%);border-radius:80% 15% 20% 15%;pointer-events:none}
           header a[href="/"]:first-child:before{content:"";position:absolute;left:23px;top:-10px;width:8px;height:8px;background:white;border-radius:50%;z-index:1;pointer-events:none}
         `}</style>
-        <div className="bettar-holiday-lights" aria-hidden="true">
-          {Array.from({length: 24}, (_, i) => <i key={i} />)}
+        <div className="bettar-holly-trim" aria-hidden="true">
+          {Array.from({length: 20}, (_, i) => (
+            <span className="bettar-holly-sprig" key={i}>
+              <span className="bettar-holly-berry" />
+            </span>
+          ))}
         </div>
         <div className="bettar-holiday-shell pt-[60px] sm:pt-16">
 
           <aside className="bettar-holiday-banner" aria-label="Christmas at Bettar">
             <div className="bettar-snow" aria-hidden="true">
-              {Array.from({length: 8}, (_, i) => <span key={i} style={{left: ((i * 37) % 100) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
+              {Array.from({length: 8}, (_, i) => <span key={i} style={{left: ((i + 0.5) * 100 / 8) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
             </div>
             <strong>🎄 Make Your Home Holiday Ready! 🎄</strong>
             Appliance sales, delivery, installation, haul-away and repair — your local experts since 1945.
