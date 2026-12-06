@@ -137,7 +137,11 @@ export default function RootLayout({
           .bettar-holiday-footer strong{display:block;font-size:22px;margin-bottom:6px}
           .bettar-holiday-footer a{color:white;text-decoration:underline}
           .bettar-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.7}
-          .bettar-snow span{position:absolute;top:4px;transform:translateX(-50%);color:#fff;font-size:12px;line-height:1;animation:bettar-snowfall 13s linear infinite}
+          .bettar-snow span{position:absolute;top:4px;left:var(--snow-desktop-position);transform:translateX(-50%);color:#fff;font-size:12px;line-height:1;animation:bettar-snowfall 13s linear infinite}
+          @media (max-width:767px){
+            .bettar-snow span{left:var(--snow-mobile-position)}
+            .bettar-snow span:nth-child(n+9){display:none}
+          }
           .bettar-holiday-message{position:relative}
           @keyframes bettar-snowfall{
             from{top:-16px;transform:translateX(-50%) rotate(0deg)}
@@ -159,7 +163,19 @@ export default function RootLayout({
 
           <aside className="bettar-holiday-banner" aria-label="Christmas at Bettar">
             <div className="bettar-snow" aria-hidden="true">
-              {Array.from({length: 8}, (_, i) => <span key={i} style={{left: ((i + 0.5) * 100 / 8) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
+              {Array.from({ length: 22 }, (_, i) => (
+                <span
+                  key={i}
+                  style={{
+                    "--snow-desktop-position": `${(i + 0.5) / 22 * 100}%`,
+                    "--snow-mobile-position": `${(i + 0.5) / 8 * 100}%`,
+                    animationDelay: `-${i * 1.7}s`,
+                    animationDuration: `${10 + i % 8}s`,
+                  } as React.CSSProperties}
+                >
+                  ❄
+                </span>
+              ))}
             </div>
             <div className="bettar-holiday-message">
               <strong>🎄 Make Your Home Holiday Ready! 🎄</strong>
