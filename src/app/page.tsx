@@ -327,6 +327,7 @@ export default function Home() {
               </p>
 
 
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#002D72]/20 bg-white px-4 py-2 text-sm font-bold text-[#002D72]"><span aria-hidden="true">✦</span> Woman-owned · Family-owned · Since 1945</div>
               {/* Trust badges */}
               <div className="flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full text-sm">
