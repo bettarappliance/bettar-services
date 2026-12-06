@@ -88,6 +88,26 @@ export default function ApplianceServices() {
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               From a refrigerator that will not cool to a washer that will not drain, Bettar helps you understand the problem and decide whether to repair or replace. Serving Montgomery County and Upper Northwest DC. Appointment timing is subject to availability. Call <a href="tel:301-949-2500" className="text-[#002D72] font-semibold hover:underline">301-949-2500</a>.
             </p>
+            <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+              <Link
+                href="/request-service"
+                className="rounded-xl bg-[#002D72] px-6 py-3 font-bold text-white hover:bg-[#002459] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#002D72]"
+              >
+                Book Appliance Repair
+              </Link>
+              <a
+                href="tel:301-949-2500"
+                className="rounded-xl border border-[#002D72] bg-white px-6 py-3 font-bold text-[#002D72] hover:bg-[#EEF4FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#002D72]"
+              >
+                Call for Repair
+              </a>
+            </div>
+            <p className="mt-4 text-sm text-gray-700">
+              {DIAGNOSTIC_FEE_LABEL} diagnostic visit. The fee is credited toward an approved repair.{" "}
+              <Link href="/service-pricing" className="font-semibold text-[#002D72] underline">
+                View service pricing
+              </Link>
+            </p>
           </div>
         </div>
       </section>
