@@ -136,12 +136,12 @@ export default function RootLayout({
           .bettar-holiday-footer{background:linear-gradient(110deg,#123b70,#165b33);color:#fff;text-align:center;padding:26px 16px;border-top:4px solid #d4af37}
           .bettar-holiday-footer strong{display:block;font-size:22px;margin-bottom:6px}
           .bettar-holiday-footer a{color:white;text-decoration:underline}
-          .bettar-snow{position:absolute;top:1px;left:0;right:0;height:20px;pointer-events:none;overflow:hidden;opacity:.85}
-          .bettar-snow span{position:absolute;top:3px;transform:translateX(-50%);color:#fff;font-size:12px;line-height:1;animation:bettar-snow-drift 13s linear infinite}
-          .bettar-holiday-banner{padding-top:26px}
-          @keyframes bettar-snow-drift{
-            0%,100%{transform:translate(-50%,0)}
-            50%{transform:translate(-50%,4px)}
+          .bettar-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.7}
+          .bettar-snow span{position:absolute;top:4px;transform:translateX(-50%);color:#fff;font-size:12px;line-height:1;animation:bettar-snowfall 13s linear infinite}
+          .bettar-holiday-message{position:relative}
+          @keyframes bettar-snowfall{
+            from{top:-16px;transform:translateX(-50%) rotate(0deg)}
+            to{top:100%;transform:translateX(calc(-50% + 10px)) rotate(160deg)}
           }
           @media (prefers-reduced-motion:reduce){.bettar-snow span{animation:none}}
           header a[href="/"]:first-child{position:relative}
@@ -161,9 +161,11 @@ export default function RootLayout({
             <div className="bettar-snow" aria-hidden="true">
               {Array.from({length: 8}, (_, i) => <span key={i} style={{left: ((i + 0.5) * 100 / 8) + "%", animationDelay: -(i * 1.7) + "s", animationDuration: (10 + i % 8) + "s"}}>❄</span>)}
             </div>
-            <strong>🎄 Make Your Home Holiday Ready! 🎄</strong>
-            Appliance sales, delivery, installation, haul-away and repair — your local experts since 1945.
-            {" "}<a href="tel:3019492500">Call 301-949-2500</a>
+            <div className="bettar-holiday-message">
+              <strong>🎄 Make Your Home Holiday Ready! 🎄</strong>
+              Appliance sales, delivery, installation, haul-away and repair — your local experts since 1945.
+              {" "}<a href="tel:3019492500">Call 301-949-2500</a>
+            </div>
           </aside>
           {children}
           <aside className="bettar-holiday-footer">
