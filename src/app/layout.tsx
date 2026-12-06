@@ -10,22 +10,19 @@ import BackToTop from "../components/BackToTop";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bettarservices.com"),
   title: {
-    default: "Bettar Appliance Master | Bettar Appliance Sales and Services | Kensington, Bethesda & Rockville MD",
+    default: "Appliance Sales & Repair in Kensington, MD | Bettar",
     template: "%s | Bettar Appliance Master",
   },
   applicationName: "Bettar Appliance Master",
-  description: "Bettar Appliance Master — shop appliances first at our Kensington, MD store. Refrigerators, washers, dryers, dishwashers & more with delivery and installation. Expert appliance repair when you need it. Also serving Bethesda, Chevy Chase, Rockville, Potomac, Olney, Gaithersburg, Germantown & Upper Northwest DC with plumbing, handyman & renovation services. Family-owned since 1945. Call 301-949-2500.",
-  keywords: "bettar appliance, bettar appliances, bettar appliance kensington, bettar appliance repair, better services, better appliances, better appliance, better appliance near me, better appliance repair, best appliance stores near me, appliance store near me, where to buy washing machine near me, bettar, bettar inc, bettar services, appliance sales, appliance repair, appliance installation, home improvement, renovation, plumbing, heating, handyman, kitchen remodeling, bathroom renovation, Bethesda MD, Chevy Chase MD, Rockville MD, Kensington MD, Potomac MD, Olney MD, Brookville MD, Gaithersburg MD, Germantown MD, Upper Northwest DC, Washington DC",
+  description: "Shop appliances or schedule expert repairs in Kensington, Bethesda and Rockville. Woman-owned, family-owned since 1945. Delivery, installation and haul-away.",
   authors: [{ name: "Bettar Appliance Master" }],
   creator: "Bettar Appliance Master",
   publisher: "Bettar Appliance Master",
   robots: "index, follow",
-  alternates: {
-    canonical: "https://www.bettarservices.com",
-  },
+
   openGraph: {
-    title: "Appliance Sales & Store | Bettar Appliance Master",
-    description: "Shop appliances at Bettar Appliance Master in Kensington, MD — sales, delivery & installation on top brands. Expert appliance repair, plus plumbing, handyman & renovation services serving Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Brookville, Gaithersburg, Germantown & Upper Northwest DC. Family-owned since 1945.",
+    title: "Appliance Sales & Repair in Kensington, MD | Bettar",
+    description: "Shop appliances or schedule expert repairs in Kensington, Bethesda and Rockville. Woman-owned, family-owned since 1945. Delivery, installation and haul-away.",
     url: "https://www.bettarservices.com",
     siteName: "Bettar Appliance Master",
     locale: "en_US",
@@ -33,8 +30,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Appliance Sales & Store | Bettar Appliance Master",
-    description: "Shop appliances at Bettar Appliance Master in Kensington, MD — sales, delivery & installation on top brands. Expert appliance repair, plus plumbing, handyman & renovation services serving Bethesda, Chevy Chase, Rockville, Kensington, Potomac, Olney, Brookville, Gaithersburg, Germantown & Upper Northwest DC. Family-owned since 1945.",
+    title: "Appliance Sales & Repair in Kensington, MD | Bettar",
+    description: "Shop appliances or schedule expert repairs in Kensington, Bethesda and Rockville. Woman-owned, family-owned since 1945. Delivery, installation and haul-away.",
   },
   icons: {
     icon: '/bettarlogo.ico',
