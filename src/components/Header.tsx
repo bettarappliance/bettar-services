@@ -2,9 +2,29 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 
 export default function Header() {
+  const pathname = usePathname();
+
+  const currentLink = (href: string, section = false) => {
+    const matches = (root: string) => pathname === root || pathname?.startsWith(`${root}/`);
+
+    if (pathname === href) return "page";
+    if (href === "/services/appliances" && matches("/request-service")) return "location";
+    if (href === "/services") {
+      return !matches("/services/appliances") &&
+        (matches(href) || (section && (matches("/gallery") || matches("/service-pricing"))))
+        ? "location"
+        : undefined;
+    }
+    if (section && href === "/partnerships" &&
+      (matches("/commercial-institutional") || matches("/commercial-laundry"))) return "location";
+
+    return href !== "/" && matches(href) ? "location" : undefined;
+  };
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -58,10 +78,10 @@ export default function Header() {
         </Link>
 
         {/* Navigation — centered, only on xl+ (compact until 2xl) */}
-        <nav className="hidden xl:flex items-center gap-0 2xl:gap-1 flex-nowrap text-sm mx-2 2xl:mx-4">
+        <nav aria-label="Main navigation" className="font-semibold hidden xl:flex items-center gap-0 2xl:gap-1 flex-nowrap text-sm mx-2 2xl:mx-4">
           <div className="relative group">
             <div className="flex items-center">
-              <Link href="/appliances" className="text-white hover:text-gray-300 transition-colors flex items-center px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2">
+              <Link href="/appliances" aria-current={currentLink("/appliances")} className="text-white hover:text-gray-300 transition-colors flex items-center px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2 [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white">
                 Appliances
               </Link>
               <svg className="w-4 h-4 ml-0.5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,24 +90,24 @@ export default function Header() {
             </div>
             <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
               <div className="bg-white rounded-lg shadow-lg py-2">
-                <Link href="/appliances/refrigerators" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Refrigerators</Link>
-                <Link href="/appliances/ice-makers" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Ice Maker</Link>
-                <Link href="/appliances/dishwasher" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Dishwasher</Link>
-                <Link href="/appliances/garbage-disposers" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Garbage Disposer</Link>
-                <Link href="/appliances/trash-compactors" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Trash Compactor</Link>
-                <Link href="/appliances/range" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Range</Link>
-                <Link href="/appliances/cooktops" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Cooktops</Link>
-                <Link href="/appliances/microwave" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Microwave</Link>
-                <Link href="/appliances/washers" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Washers</Link>
-                <Link href="/appliances/dryer" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Clothes Dryer</Link>
-                <Link href="/appliances/washer-dryer" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Washer-Dryer</Link>
+                <Link href="/appliances/refrigerators" aria-current={currentLink("/appliances/refrigerators")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Refrigerators</Link>
+                <Link href="/appliances/ice-makers" aria-current={currentLink("/appliances/ice-makers")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Ice Maker</Link>
+                <Link href="/appliances/dishwasher" aria-current={currentLink("/appliances/dishwasher")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Dishwasher</Link>
+                <Link href="/appliances/garbage-disposers" aria-current={currentLink("/appliances/garbage-disposers")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Garbage Disposer</Link>
+                <Link href="/appliances/trash-compactors" aria-current={currentLink("/appliances/trash-compactors")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Trash Compactor</Link>
+                <Link href="/appliances/range" aria-current={currentLink("/appliances/range")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Range</Link>
+                <Link href="/appliances/cooktops" aria-current={currentLink("/appliances/cooktops")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Cooktops</Link>
+                <Link href="/appliances/microwave" aria-current={currentLink("/appliances/microwave")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Microwave</Link>
+                <Link href="/appliances/washers" aria-current={currentLink("/appliances/washers")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Washers</Link>
+                <Link href="/appliances/dryer" aria-current={currentLink("/appliances/dryer")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Clothes Dryer</Link>
+                <Link href="/appliances/washer-dryer" aria-current={currentLink("/appliances/washer-dryer")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Washer-Dryer</Link>
               </div>
             </div>
           </div>
-          <Link href="/services/appliances" className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2">Repair</Link>
+          <Link href="/services/appliances" aria-current={currentLink("/services/appliances")} className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2 [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white">Repair</Link>
           <div className="relative group">
             <div className="flex items-center">
-              <Link href="/services" className="text-white hover:text-gray-300 transition-colors flex items-center px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2">
+              <Link href="/services" aria-current={currentLink("/services", true)} className="text-white hover:text-gray-300 transition-colors flex items-center px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2 [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white">
                 Home Services
               </Link>
               <svg className="w-4 h-4 ml-0.5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -96,19 +116,19 @@ export default function Header() {
             </div>
             <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
               <div className="bg-white rounded-lg shadow-lg py-2">
-                <Link href="/services/renovations" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Renovations and Remodeling</Link>
-                <Link href="/services/plumbing" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Plumbing and Heating</Link>
-                <Link href="/services/handyman" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Handyman Repair and Services</Link>
-                <Link href="/gallery" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Project Gallery</Link>
-                <Link href="/service-pricing" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Service Pricing</Link>
+                <Link href="/services/renovations" aria-current={currentLink("/services/renovations")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Renovations and Remodeling</Link>
+                <Link href="/services/plumbing" aria-current={currentLink("/services/plumbing")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Plumbing and Heating</Link>
+                <Link href="/services/handyman" aria-current={currentLink("/services/handyman")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Handyman Repair and Services</Link>
+                <Link href="/gallery" aria-current={currentLink("/gallery")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Project Gallery</Link>
+                <Link href="/service-pricing" aria-current={currentLink("/service-pricing")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Service Pricing</Link>
               </div>
             </div>
           </div>
-          <Link href="/showroom" className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2">Showroom</Link>
-          <Link href="/promotions" className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2">Promotions</Link>
+          <Link href="/showroom" aria-current={currentLink("/showroom")} className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2 [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white">Showroom</Link>
+          <Link href="/promotions" aria-current={currentLink("/promotions")} className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2 [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white">Promotions</Link>
           <div className="relative group">
             <div className="flex items-center">
-              <Link href="/partnerships" className="text-white hover:text-gray-300 transition-colors flex items-center px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2">
+              <Link href="/partnerships" aria-current={currentLink("/partnerships", true)} className="text-white hover:text-gray-300 transition-colors flex items-center px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2 [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white">
                 For Business
               </Link>
               <svg className="w-4 h-4 ml-0.5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -117,14 +137,14 @@ export default function Header() {
             </div>
             <div className="absolute top-full left-0 pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
               <div className="bg-white rounded-lg shadow-lg py-2">
-                <Link href="/partnerships" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Property Managers</Link>
-                <Link href="/commercial-institutional" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Institutional Supply &amp; RFQs</Link>
-                <Link href="/commercial-laundry" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors">Commercial Laundry</Link>
+                <Link href="/partnerships" aria-current={currentLink("/partnerships")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Property Managers</Link>
+                <Link href="/commercial-institutional" aria-current={currentLink("/commercial-institutional")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Institutional Supply &amp; RFQs</Link>
+                <Link href="/commercial-laundry" aria-current={currentLink("/commercial-laundry")} className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-[#1e3a8a] transition-colors [&[aria-current]]:bg-blue-50 [&[aria-current]]:text-[#002D72]">Commercial Laundry</Link>
               </div>
             </div>
           </div>
-          <Link href="/about" className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2">About Us</Link>
-          <Link href="/contact" className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2">Contact Us</Link>
+          <Link href="/about" aria-current={currentLink("/about")} className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2 [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white">About Us</Link>
+          <Link href="/contact" aria-current={currentLink("/contact")} className="text-white hover:text-gray-300 transition-colors px-1.5 py-1.5 rounded whitespace-nowrap 2xl:px-2 [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white">Contact Us</Link>
         </nav>
 
         {/* CTA — always right, only on xl+ */}
@@ -170,20 +190,20 @@ export default function Header() {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div id="mobile-menu" className="xl:hidden px-4 sm:px-6 pb-6 pt-2 border-t border-white/20 bg-[#001a4d]">
-          <nav className="flex flex-col gap-1 max-h-[calc(100vh-8rem)] overflow-y-auto">
-            <Link href="/" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Home</Link>
-            <Link href="/appliances" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Appliances</Link>
-            <Link href="/services/appliances" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Appliance Repair</Link>
-            <Link href="/services" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Home Services</Link>
-            <Link href="/service-pricing" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Service Pricing</Link>
-            <Link href="/gallery" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Project Gallery</Link>
-            <Link href="/showroom" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Showroom</Link>
-            <Link href="/promotions" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Promotions</Link>
-            <Link href="/partnerships" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Property Managers</Link>
-            <Link href="/commercial-institutional" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Institutional Supply &amp; RFQs</Link>
-            <Link href="/commercial-laundry" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Commercial Laundry</Link>
-            <Link href="/about" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>About Us</Link>
-            <Link href="/contact" className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors" onClick={closeMobileMenu}>Contact Us</Link>
+          <nav aria-label="Main navigation" className="font-semibold flex flex-col gap-1 max-h-[calc(100vh-8rem)] overflow-y-auto">
+            <Link href="/" aria-current={currentLink("/")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Home</Link>
+            <Link href="/appliances" aria-current={currentLink("/appliances")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Appliances</Link>
+            <Link href="/services/appliances" aria-current={currentLink("/services/appliances")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Appliance Repair</Link>
+            <Link href="/services" aria-current={currentLink("/services")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Home Services</Link>
+            <Link href="/service-pricing" aria-current={currentLink("/service-pricing")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Service Pricing</Link>
+            <Link href="/gallery" aria-current={currentLink("/gallery")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Project Gallery</Link>
+            <Link href="/showroom" aria-current={currentLink("/showroom")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Showroom</Link>
+            <Link href="/promotions" aria-current={currentLink("/promotions")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Promotions</Link>
+            <Link href="/partnerships" aria-current={currentLink("/partnerships")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Property Managers</Link>
+            <Link href="/commercial-institutional" aria-current={currentLink("/commercial-institutional")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Institutional Supply &amp; RFQs</Link>
+            <Link href="/commercial-laundry" aria-current={currentLink("/commercial-laundry")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Commercial Laundry</Link>
+            <Link href="/about" aria-current={currentLink("/about")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>About Us</Link>
+            <Link href="/contact" aria-current={currentLink("/contact")} className="text-white hover:bg-white/10 py-3 px-3 rounded-lg transition-colors [&[aria-current]]:bg-white/20 [&[aria-current]]:text-white" onClick={closeMobileMenu}>Contact Us</Link>
             <div className="pt-4 mt-2 border-t border-white/20 space-y-3">
               <a href="tel:301-949-2500" className="flex items-center gap-2 py-3 px-3 text-white hover:bg-white/10 rounded-lg transition-colors" onClick={closeMobileMenu}>
                 <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
