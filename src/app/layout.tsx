@@ -124,10 +124,6 @@ export default function RootLayout({
           .bettar-holly-sprig::after{right:1px;transform:rotate(-24deg)}
           .bettar-holly-berry{position:absolute;z-index:1;top:7px;left:11px;width:4px;height:4px;border-radius:50%;background:#e56a6f;box-shadow:3px 2px #c94151,-2px 2px #c94151}
           @media (max-width:767px){.bettar-holly-sprig:nth-child(even){display:none}}
-          .bettar-holiday-banner{background:linear-gradient(110deg,#123b70,#165b33);color:white;text-align:center;padding:14px 16px;border-bottom:3px solid #d4af37;font-size:14px;line-height:1.5}
-          .bettar-holiday-banner strong{display:block;font-size:18px;color:#fff}
-          .bettar-holiday-banner{position:relative;z-index:1;padding:22px 16px;background:linear-gradient(110deg,#123b70,#165b33,#8c2330)}
-          .bettar-holiday-banner a{color:white;text-decoration:underline;text-underline-offset:3px}
           .bettar-holiday-garland{display:flex;justify-content:space-around;align-items:center;overflow:hidden;height:30px;background:repeating-linear-gradient(135deg,#123e29 0 12px,#165b33 12px 24px);border-bottom:2px solid #d4af37;color:#f6d783;font-size:17px;position:relative;z-index:2}
           .bettar-holiday-garland span:nth-child(even){color:#ffb0a5}
           .bettar-holiday-shell{background:linear-gradient(120deg,#edf5ed,#fff 48%,#fff1ed)}
@@ -136,19 +132,18 @@ export default function RootLayout({
           .bettar-holiday-footer{background:linear-gradient(110deg,#123b70,#165b33);color:#fff;text-align:center;padding:26px 16px;border-top:4px solid #d4af37}
           .bettar-holiday-footer strong{display:block;font-size:22px;margin-bottom:6px}
           .bettar-holiday-footer a{color:white;text-decoration:underline}
-          .bettar-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.7}
+          .bettar-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.7}
           .bettar-snow span{position:absolute;top:4px;left:var(--snow-desktop-position);transform:translateX(-50%);color:#fff;font-size:12px;line-height:1;animation:bettar-snowfall var(--snow-duration) linear infinite}
           @media (max-width:767px){
             .bettar-snow span{left:var(--snow-mobile-position)}
             .bettar-snow span:nth-child(n+9){display:none}
           }
-          .bettar-holiday-message{position:relative}
           @keyframes bettar-snowfall{
             from{top:-16px;transform:translateX(-50%) rotate(0deg)}
             to{top:100%;transform:translateX(calc(-50% + 10px)) rotate(160deg)}
           }
           @media (prefers-reduced-motion:no-preference){
-            .bettar-snow{position:fixed;z-index:101;opacity:.6}
+            .bettar-snow{z-index:101;opacity:.6}
             .bettar-snow span{text-shadow:0 0 2px #697e90}
           }
           @media (max-width:767px){
@@ -158,7 +153,7 @@ export default function RootLayout({
           @media (min-width:768px){
             .bettar-snow span{color:#e0efff;animation-duration:calc(var(--snow-duration) + 1s)}
           }
-          @media (prefers-reduced-motion:reduce){.bettar-snow span{animation:none}}
+          @media (prefers-reduced-motion:reduce){.bettar-snow{top:18px;height:20px;z-index:101}.bettar-snow span{animation:none}}
           header a[href="/"]:first-child{position:relative}
           header a[href="/"]:first-child:after{content:"";position:absolute;left:0;top:-8px;width:29px;height:18px;transform:rotate(-20deg);background:linear-gradient(to bottom,#c92132 0 75%,white 75%);border-radius:80% 15% 20% 15%;pointer-events:none}
           header a[href="/"]:first-child:before{content:"";position:absolute;left:23px;top:-10px;width:8px;height:8px;background:white;border-radius:50%;z-index:1;pointer-events:none}
@@ -170,30 +165,22 @@ export default function RootLayout({
             </span>
           ))}
         </div>
+        <div className="bettar-snow" aria-hidden="true">
+          {Array.from({ length: 22 }, (_, i) => (
+            <span
+              key={i}
+              style={{
+                "--snow-desktop-position": `${(i + 0.5) / 22 * 100}%`,
+                "--snow-mobile-position": `${(i + 0.5) / 8 * 100}%`,
+                animationDelay: `-${i * 1.7}s`,
+                "--snow-duration": `${5 + i % 4}s`,
+              } as React.CSSProperties}
+            >
+              ❄
+            </span>
+          ))}
+        </div>
         <div className="bettar-holiday-shell pt-[60px] sm:pt-16">
-
-          <aside className="bettar-holiday-banner" aria-label="Christmas at Bettar">
-            <div className="bettar-snow" aria-hidden="true">
-              {Array.from({ length: 22 }, (_, i) => (
-                <span
-                  key={i}
-                  style={{
-                    "--snow-desktop-position": `${(i + 0.5) / 22 * 100}%`,
-                    "--snow-mobile-position": `${(i + 0.5) / 8 * 100}%`,
-                    animationDelay: `-${i * 1.7}s`,
-                    "--snow-duration": `${5 + i % 4}s`,
-                  } as React.CSSProperties}
-                >
-                  ❄
-                </span>
-              ))}
-            </div>
-            <div className="bettar-holiday-message">
-              <strong>🎄 Make Your Home Holiday Ready! 🎄</strong>
-              Appliance sales, delivery, installation, haul-away and repair — your local experts since 1945.
-              {" "}<a href="tel:3019492500">Call 301-949-2500</a>
-            </div>
-          </aside>
           {children}
           <aside className="bettar-holiday-footer">
             <strong>🎄 Merry Christmas from Bettar! 🎄</strong>
