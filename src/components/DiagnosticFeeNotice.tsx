@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SecondApplianceOffer from "./SecondApplianceOffer";
 import {
   DIAGNOSTIC_FEE_LABEL,
   ADDITIONAL_APPLIANCE_FEE_LABEL,
@@ -46,7 +47,10 @@ export default function DiagnosticFeeNotice({
           <span className="font-semibold text-[#002D72]">
             {DIAGNOSTIC_FEE_LABEL} Appliance Diagnostic Visit
           </span>{" "}
-          100% credited toward your approved repair. Not applicable toward new appliance purchases.
+          100% credited toward your approved repair. Not applicable toward new appliance purchases.{" "}
+          <span className="font-semibold text-[#D32F2F]">
+            Second appliance on the same visit? Save up to {ADDITIONAL_APPLIANCE_FEE_LABEL}.
+          </span>
           {showLink && (
             <>
               {" "}
@@ -95,6 +99,8 @@ export default function DiagnosticFeeNotice({
           <span className="font-semibold text-gray-900">Example:</span> if a repair&apos;s labor is $269, you pay {DIAGNOSTIC_FEE_LABEL} at the diagnostic visit and $90 in labor plus parts when the repair is done.
         </li>
       </ul>
+
+      <SecondApplianceOffer className="mt-6" />
 
       <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-gray-700">
         <p>
