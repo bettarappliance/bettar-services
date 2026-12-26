@@ -11,6 +11,7 @@ import ContactForm from "../components/ContactForm";
 import CustomerPaths from "../components/CustomerPaths";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { NewYearPill } from "../components/NewYearDecor";
 
 type BettarAppliance = {
   id: string;
@@ -302,7 +303,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-white">
         {/* Subtle light-blue gradient wash */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#E1F0E6] via-white to-[#FBE9E7]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#EEF4FF] via-white to-white" />
         {/* Soft radial glow — top right */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#002D72] opacity-[0.07] rounded-full blur-3xl -translate-y-1/3 translate-x-1/4 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#1e3a8a] opacity-[0.04] rounded-full blur-3xl pointer-events-none" />
@@ -318,15 +319,15 @@ export default function Home() {
             {/* ── Left: copy ── */}
             <div className="space-y-4">
 
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#165b33] px-4 py-2 text-sm font-bold text-white">🎄 Christmas at Bettar · Since 1945</div>
+              <NewYearPill />
               <p className="text-sm font-bold uppercase tracking-widest text-[#002D72]">Bettar Appliance Master</p>
               <p className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
-                Make Your Home<br />
-                <span className="text-[#a51d2d]">Holiday Ready!</span>
+                Appliance Sales<br />
+                <span className="text-[#002D72]">Repair, Delivery<br />&amp; Installation</span>
               </p>
               <h1 className="text-xl sm:text-2xl font-bold text-[#002D72]">Appliance Sales &amp; Repair in Kensington, MD</h1>
               <p className="text-gray-600 text-base sm:text-lg max-w-xl leading-relaxed">
-                Celebrate the season with appliances you can count on. Shop leading brands, arrange delivery, installation and old appliance haul-away, or schedule expert appliance repair in Montgomery County and Upper Northwest DC.
+                Your local appliance company since 1945. Shop leading brands, get professional delivery and installation, and count on Bettar when your appliances need service in Montgomery County and Upper Northwest DC.
               </p>
 
 
@@ -360,12 +361,6 @@ export default function Home() {
                 </a>
               </div>
 
-              <div className="rounded-xl border border-[#d4af37] bg-[#fffaf0] p-4">
-                <p className="font-bold text-[#165b33]">🎁 The Bettar Holiday Advantage</p>
-                <div className="mt-2 grid grid-cols-2 gap-2 text-sm font-medium text-gray-800">
-                  <span>🚚 Delivery</span><span>🔧 Installation</span><span>📦 Haul-away</span><span>🛠 After-sales support</span>
-                </div>
-              </div>
               {/* Diagnostic fee */}
               <DiagnosticFeeNotice className="max-w-xl" />
 
