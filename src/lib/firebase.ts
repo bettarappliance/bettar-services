@@ -13,6 +13,7 @@ import {
   limit,
   updateDoc,
   deleteDoc,
+  onSnapshot,
   type QuerySnapshot,
   type DocumentData,
 } from "firebase/firestore";
@@ -64,6 +65,7 @@ export {
   limit,
   updateDoc,
   deleteDoc,
+  onSnapshot,
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,

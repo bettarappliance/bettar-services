@@ -41,6 +41,8 @@ module.exports = {
     '/api/*',
     '/appliances/admin',
     '/appliances/admin/*',
+    '/team',
+    '/team/*',
   ],
   changefreq: 'weekly',
   priority: 0.7,
@@ -110,7 +112,7 @@ module.exports = {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/appliances/admin'],
+        disallow: ['/api/', '/appliances/admin', '/team'],
       },
     ],
     additionalSitemaps: [

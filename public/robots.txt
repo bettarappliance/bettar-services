@@ -3,6 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /appliances/admin
+Disallow: /team
 
 # Host
 Host: https://www.bettarservices.com
