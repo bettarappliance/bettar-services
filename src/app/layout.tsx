@@ -7,6 +7,7 @@ import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import BackToTop from "../components/BackToTop";
 import { NewYearConfetti, NewYearBanner, NewYearFooter } from "../components/NewYearDecor";
+import HideOnTeamPages from "../components/HideOnTeamPages";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bettarservices.com"),
   title: {
@@ -116,11 +117,17 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased overflow-x-hidden`}
         suppressHydrationWarning={true}
       >
-        <NewYearConfetti />
+        <HideOnTeamPages>
+          <NewYearConfetti />
+        </HideOnTeamPages>
         <div className="pt-[60px] sm:pt-16">
-          <NewYearBanner />
+          <HideOnTeamPages>
+            <NewYearBanner />
+          </HideOnTeamPages>
           {children}
-          <NewYearFooter />
+          <HideOnTeamPages>
+            <NewYearFooter />
+          </HideOnTeamPages>
         </div>
         <BackToTop />
         <Analytics />

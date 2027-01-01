@@ -33,11 +33,14 @@ export type PickerData = {
   tiers: Record<string, TierRule>;
   appliances: { group: string; options: { value: string; label: string }[] }[];
   applianceNames: Record<string, string>;
-  areas: { name: string; lat?: number; lng?: number; note?: string }[];
+  /** `zips`: ZIP codes in the area, so a CSR can search by ZIP or paste an address. */
+  areas: { name: string; lat?: number; lng?: number; note?: string; zips?: string[] }[];
   brandNotes?: Record<string, string>;
   applianceNotes?: Record<string, string>;
   exclusiveNotes?: Record<string, string>;
   helperNote?: string;
+  /** Areas served only inside a line, judged by ZIP (e.g. DC inside the red line). */
+  serviceLines?: { area: string; name: string; insideZips: string[]; outsideNote: string }[];
   /** Busy areas no single tech owns: booked with whoever is already there that day. */
   sharedAreas?: string[];
   sharedAreaNote?: string;
@@ -60,11 +63,19 @@ export type PickerInput = {
   day?: Record<string, TechDay>;
   /** Customer's window; used to place the job in each tech's day. */
   window?: CustomerWindow;
+  /** Booking for today: no arrival earlier than this (minutes after midnight, New York). */
+  notBefore?: number;
+  /** The customer's ZIP, when known. */
+  zip?: string;
+  /** Repair visit: id of the tech who diagnosed the job. Only he is offered. */
+  diagnosedBy?: string;
 };
 
 /** One booked visit that day, as the schedule API returns it. */
 export type DayStop = {
   tech: string; // Jobber user name, e.g. "Alex G."
+  title?: string;
+  jobNumber?: number | null;
   city: string;
   zip: string;
   startAt: string | null;
@@ -78,7 +89,7 @@ export type RouteStop = { label: string; lat?: number; lng?: number; start: numb
 
 export type TechDay = { count: number; nearStops: string[]; route: RouteStop[] };
 
-const DAY_START = 8 * 60; // first arrivals
+export const DAY_START = 8 * 60; // first arrivals
 const LAST_ARRIVAL = 15 * 60; // 3:00 PM is the last slot
 const VISIT_MIN = 60; // typical time on site
 const MPH = 25; // average local driving speed
@@ -91,6 +102,14 @@ const WINDOWS: Record<CustomerWindow, [number, number]> = {
   fixed: [8 * 60, 15 * 60],
 };
 
+/** How soon a tech can reach a job booked today: wrap up, get the call, drive. */
+export const SAME_DAY_LEAD_MIN = 30;
+
+/** Minutes after midnight right now in New York. */
+export function nowInNewYork(at = new Date()): number {
+  return nyMinutes(at.toISOString());
+}
+
 export function fmtMinutes(m: number): string {
   const h = Math.floor(m / 60);
   const min = Math.round(m % 60);
@@ -99,7 +118,7 @@ export function fmtMinutes(m: number): string {
 }
 
 /** Minutes after midnight in New York for an ISO time. */
-function nyMinutes(iso: string): number {
+export function nyMinutes(iso: string): number {
   const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date(iso));
   const h = Number(parts.find((p) => p.type === "hour")?.value ?? 0);
   const m = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
@@ -124,13 +143,14 @@ export function planInsertion(
   home: LatLng | undefined,
   job: LatLng,
   route: RouteStop[],
-  window: CustomerWindow,
+  window: CustomerWindow | [number, number],
   parts: boolean,
+  notBefore = 0,
 ): Plan | null {
   const stops = route.filter((r) => r.start != null && r.lat != null && r.lng != null) as (RouteStop & { start: number; lat: number; lng: number })[];
   const dist = (a: LatLng | null | undefined, b: LatLng | null | undefined) => (a && b ? miles(a, b, data.roadFactor) : 0);
   const drive = (mi: number) => (mi / MPH) * 60;
-  const [winStart, winEnd] = WINDOWS[window];
+  const [winStart, winEnd] = Array.isArray(window) ? window : WINDOWS[window];
   let best: Plan | null = null;
   for (let i = 0; i <= stops.length; i++) {
     const prev = i === 0 ? null : stops[i - 1];
@@ -141,7 +161,7 @@ export function planInsertion(
     const fromJob = dist(job, nextPt);
     const extra = Math.max(0, toJob + fromJob - dist(prevPt, nextPt));
     const earliest = prev ? prev.start + VISIT_MIN + drive(toJob) : DAY_START;
-    const arrive = Math.ceil(Math.max(earliest, winStart) / 15) * 15;
+    const arrive = Math.ceil(Math.max(earliest, winStart, notBefore) / 15) * 15;
     if (arrive > winEnd || arrive > LAST_ARRIVAL) continue;
     if (next && arrive + VISIT_MIN + drive(fromJob) > next.start + SLACK_MIN) continue;
     if (!best || extra < best.extraMiles - 0.5) {
@@ -158,9 +178,9 @@ export const NEARBY_MILES = 6;
 
 /** Jobber city names that map to a differently named service area. */
 const ALIASES: Record<string, string> = {
-  washington: "DC (inside the red line)",
-  "washington dc": "DC (inside the red line)",
-  dc: "DC (inside the red line)",
+  washington: "DC",
+  "washington dc": "DC",
+  "district of columbia": "DC",
   wheaton: "Wheaton-Glenmont",
   glenmont: "Wheaton-Glenmont",
   "silver spring md": "Silver Spring",
@@ -181,7 +201,7 @@ export function techIdFor(data: PickerData, jobberName: string): string | undefi
   return data.techs.find((t) => t.name.split(" ")[0].toLowerCase() === first)?.id;
 }
 
-function stopLabel(s: DayStop): string {
+export function stopLabel(s: DayStop): string {
   const when = s.anytime
     ? s.window
       ? s.window.toUpperCase()
@@ -192,16 +212,25 @@ function stopLabel(s: DayStop): string {
   return [s.city || s.zip || "unknown area", when].filter(Boolean).join(" ");
 }
 
+/** The service area a Jobber city belongs to (handles common spellings). */
+export function areaForCity(data: PickerData, city: string) {
+  const clean = city.replace(/[,.]+$/g, "").trim();
+  const name = ALIASES[clean.toLowerCase()] ?? clean;
+  return data.areas.find((a) => a.name.toLowerCase() === name.toLowerCase());
+}
+
+/** A stop's planned time (minutes, New York): its start, or 9 AM / 1 PM for AM / PM Anytime visits. */
+export function stopStart(s: DayStop): number | null {
+  if (s.anytime) return s.window === "am" ? 9 * 60 : s.window === "pm" ? 13 * 60 : null;
+  return s.startAt ? nyMinutes(s.startAt) : null;
+}
+
 /**
  * Who is already near the new job's area that day, and how full each tech's
  * day is. Stops are matched to the service-area list by city.
  */
 export function summarizeDay(data: PickerData, stops: DayStop[], area: string): { nearby: string[]; day: Record<string, TechDay> } {
-  const areaOf = (city: string) => {
-    const clean = city.replace(/[,.]+$/g, "").trim();
-    const name = ALIASES[clean.toLowerCase()] ?? clean;
-    return data.areas.find((a) => a.name.toLowerCase() === name.toLowerCase());
-  };
+  const areaOf = (city: string) => areaForCity(data, city);
   const target = data.areas.find((a) => a.name === area);
   const targetPoint = target && target.lat != null && target.lng != null ? { lat: target.lat, lng: target.lng } : null;
   const day: Record<string, TechDay> = {};
@@ -211,15 +240,7 @@ export function summarizeDay(data: PickerData, stops: DayStop[], area: string): 
     const entry = (day[id] ??= { count: 0, nearStops: [], route: [] });
     entry.count++;
     const a = areaOf(s.city);
-    const start = s.anytime
-      ? s.window === "am"
-        ? 9 * 60
-        : s.window === "pm"
-          ? 13 * 60
-          : null
-      : s.startAt
-        ? nyMinutes(s.startAt)
-        : null;
+    const start = stopStart(s);
     entry.route.push({ label: stopLabel(s), lat: a?.lat, lng: a?.lng, start });
     const same = a?.name === area;
     const close =
@@ -307,6 +328,13 @@ export function rankTechs(data: PickerData, input: PickerInput): PickerResult {
   const alerts: { text: string; warn: boolean }[] = [];
   const shared = data.sharedAreas?.includes(input.area) ?? false;
 
+  const line = data.serviceLines?.find((l) => l.area === input.area);
+  if (line) {
+    const inside = line.insideZips.join(", ");
+    if (!input.zip) alerts.push({ text: `Ask for the ZIP: ${input.area} is served inside ${line.name} only (${inside}).`, warn: false });
+    else if (line.insideZips.includes(input.zip)) alerts.push({ text: `ZIP ${input.zip} is inside ${line.name}.`, warn: false });
+    else alerts.push({ text: `ZIP ${input.zip} is past ${line.name}. ${line.outsideNote}`, warn: true });
+  }
   if (areaInfo?.note) alerts.push({ text: areaInfo.note, warn: areaInfo.note.toUpperCase().includes("OUT OF SERVICE") });
   if (!job) alerts.push({ text: "Area not on the list, so no distance estimate. Check the Jobber map for who's nearby that day.", warn: false });
   else if (shared)
@@ -368,8 +396,19 @@ export function rankTechs(data: PickerData, input: PickerInput): PickerResult {
         }
       }
 
+      if (input.diagnosedBy) {
+        if (t.id === input.diagnosedBy) {
+          score += 20;
+          reasons.push({ text: "Diagnosed this job, so the repair stays with him", kind: "yes" });
+        } else {
+          ok = false;
+          const who = data.techs.find((x) => x.id === input.diagnosedBy)?.name ?? "the tech who diagnosed it";
+          reasons.push({ text: `Repair stays with ${who}, who diagnosed it`, kind: "no" });
+        }
+      }
+
       const today = input.day?.[t.id];
-      const plan = input.day && job ? planInsertion(data, t.home, job, today?.route ?? [], input.window ?? "any", input.parts) : undefined;
+      const plan = input.day && job ? planInsertion(data, t.home, job, today?.route ?? [], input.window ?? "any", input.parts, input.notBefore) : undefined;
       if (input.nearby.includes(t.id)) {
         score += input.day ? 2 : 6;
         const where = today?.nearStops.length ? ` (${today.nearStops.slice(0, 3).join(", ")})` : "";
@@ -448,4 +487,44 @@ export function rankTechs(data: PickerData, input: PickerInput): PickerResult {
     .sort((a, b) => Number(b.ok) - Number(a.ok) || b.score - a.score);
 
   return { ranked, alerts };
+}
+
+/** The first 5-digit ZIP in an address or text, or "". */
+export function zipIn(text: string): string {
+  return text.match(/\b(\d{5})(?:-\d{4})?\b/)?.[1] ?? "";
+}
+
+/** Service areas whose ZIP list includes this ZIP. */
+export function areasForZip(data: PickerData, zip: string): string[] {
+  return zip ? data.areas.filter((a) => a.zips?.includes(zip)).map((a) => a.name) : [];
+}
+
+/**
+ * The service area a pasted address points to: by ZIP first, then by town
+ * name (e.g. "..., Olney, Maryland" → Olney). Returns every match.
+ */
+export function areasForAddress(data: PickerData, text: string): { zip: string; areas: string[]; by: "zip" | "town" | "" } {
+  const zip = zipIn(text);
+  const byZip = areasForZip(data, zip);
+  const town = townIn(data, text);
+  if (byZip.length) {
+    // A ZIP shared by two areas: the town named in the address decides.
+    if (byZip.length > 1 && town && byZip.includes(town)) return { zip, areas: [town], by: "zip" };
+    return { zip, areas: byZip, by: "zip" };
+  }
+  return { zip, areas: town ? [town] : [], by: town ? "town" : "" };
+}
+
+/** The service area named as a town in the text; the longest name wins ("north bethesda" over "bethesda"). */
+function townIn(data: PickerData, text: string): string {
+  const lower = ` ${text.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
+  const candidates = [
+    ...data.areas.map((a) => ({ word: a.name.toLowerCase(), area: a.name })),
+    ...Object.entries(ALIASES).map(([word, area]) => ({ word, area })),
+  ]
+    .filter((c) => data.areas.some((a) => a.name === c.area))
+    .map((c) => ({ ...c, word: c.word.replace(/[^a-z0-9]+/g, " ").trim() }))
+    .filter((c) => c.word && lower.includes(` ${c.word} `))
+    .sort((a, b) => b.word.length - a.word.length);
+  return candidates[0]?.area ?? "";
 }

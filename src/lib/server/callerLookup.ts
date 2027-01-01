@@ -1,6 +1,7 @@
 import type { CallerCall, CallerHistory, CallerJob, CallerMatch, CallerVisit, LookupResponse } from "@/lib/callerTypes";
-import { applianceMismatch, missingFields, PARTS_WAITING, readJobDetails } from "@/lib/jobDetails";
+import { applianceMismatch, jobStage, missingFields, PARTS_WAITING, readJobDetails } from "@/lib/jobDetails";
 import { jobberQuery } from "./jobber";
+import { checkInsFor } from "./parts";
 import { CLIENT_HISTORY, FIND_CLIENTS, type RawClient, type RawMatch } from "./jobberQueries";
 import { last10, phoneSearchForms, toE164 } from "./phone";
 import { recentCallsWith, type QuoCall } from "./quo";
@@ -74,7 +75,9 @@ function buildHistory(c: RawClient, calls: CallerCall[], warnings: string[]): Ca
         .filter((v) => !v.isComplete && v.startAt && Date.parse(v.startAt) >= now - 12 * 3600_000)
         .sort((a, b) => String(a.startAt).localeCompare(String(b.startAt)))[0] ?? null;
       const titles = [j.title ?? "", ...visits.map((v) => v.title)].join(" ");
-      const details = readJobDetails(j.customFields, j.lineItems?.nodes);
+      // Parts info: open visits first (what the Unscheduled panel shows), then the job title.
+      const partTitles = [...visits.filter((v) => !v.isComplete).map((v) => v.title), j.title ?? "", ...visits.map((v) => v.title)];
+      const details = readJobDetails(j.customFields, j.lineItems?.nodes, partTitles);
       return {
         id: j.id,
         jobNumber: j.jobNumber,
@@ -85,7 +88,9 @@ function buildHistory(c: RawClient, calls: CallerCall[], warnings: string[]): Ca
         total: j.total,
         url: j.jobberWebUri,
         address: join(j.property?.address?.street1, j.property?.address?.city),
-        isReturn: /\breturn\b/i.test(titles),
+        // "RETURN" (in capitals) = the repair didn't hold and the tech has to go back.
+        isReturn: /\bRETURN\b/.test(titles),
+        stage: jobStage([j.title ?? "", ...visits.map((v) => v.title)]),
         notes: (j.instructions ?? "").slice(0, 400),
         techs: [...new Set(visits.flatMap((v) => v.techs))],
         nextVisit: next,
@@ -168,5 +173,15 @@ export async function lookupCaller(input: { phone?: string | null; name?: string
   if (!r.client) return { kind: "none", phone, calls: await callsPromise, warnings };
   // If we came in by name or id, use the client's own number for the Quo calls.
   const calls = phone ? await callsPromise : await quoCalls(r.client.phones?.[0]?.number ?? null, warnings);
-  return { kind: "history", phone, history: buildHistory(r.client, calls, warnings) };
+  const history = buildHistory(r.client, calls, warnings);
+  try {
+    const checkIns = await checkInsFor([...history.openJobs, ...history.recentJobs].map((j) => j.id));
+    for (const j of [...history.openJobs, ...history.recentJobs]) {
+      const c = checkIns.get(j.id);
+      if (c) j.checkIn = { parts: c.parts, note: c.note, updatedAt: c.updatedAt, updatedBy: c.updatedBy };
+    }
+  } catch (e) {
+    warnings.push(`Parts check-ins unavailable: ${e instanceof Error ? e.message : "error"}`);
+  }
+  return { kind: "history", phone, history };
 }

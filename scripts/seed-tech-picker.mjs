@@ -58,7 +58,7 @@ console.log(`Uploaded tech picker rules (${picker.techs.length} techs).`);
 
 for (const member of staff) {
   if (!member.uid) continue;
-  await setDoc(doc(db, "staff", member.uid), { name: member.name ?? "", email: member.email ?? "" });
+  await setDoc(doc(db, "staff", member.uid), { name: member.name ?? "", email: member.email ?? "" }, { merge: true });
   console.log(`Team access: ${member.name ?? member.uid}`);
 }
 

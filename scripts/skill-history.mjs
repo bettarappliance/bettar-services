@@ -60,7 +60,7 @@ const allowed = (tech, skill, tier) =>
   (tier === "brand not in title" ||
     (tech.tiers.includes(tier) && (!tech.tierSkillLimits?.[tier] || tech.tierSkillLimits[tier].includes(skill))));
 
-console.log(`Visits ${from} to ${to}. Counts: solo completed / completed with a partner / returns / not completed.`);
+console.log(`Visits ${from} to ${to}. Counts: solo completed / completed with a partner / RETURNs (repair didn't hold) / not completed.`);
 console.log(`${untagged} visits had no appliance in the title and are left out.\n`);
 
 for (const tech of rules.techs.filter((t) => !t.handyman)) {

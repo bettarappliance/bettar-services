@@ -42,6 +42,8 @@ export async function dayStops(date: string): Promise<DayStop[]> {
         if (!tech) continue;
         stops.push({
           tech,
+          title: (v.title || v.job?.title || "").trim(),
+          jobNumber: v.job?.jobNumber ?? null,
           city: v.job?.property?.address?.city ?? "",
           zip: (v.job?.property?.address?.postalCode ?? "").slice(0, 5),
           startAt: v.startAt,

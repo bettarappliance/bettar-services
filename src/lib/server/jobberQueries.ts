@@ -77,8 +77,91 @@ export const DAY_VISITS = /* GraphQL */ `
         isComplete
         title
         assignedUsers(first: 4) { nodes { name { full } } }
-        job { title property { address { city postalCode } } }
+        job { jobNumber title property { address { city postalCode } } }
       }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+
+export const FIND_JOBS = /* GraphQL */ `
+  query FindJobs($term: String!) {
+    jobs(first: 8, searchTerm: $term) {
+      nodes {
+        id
+        jobNumber
+        title
+        jobberWebUri
+        client { name }
+        property { address { city } }
+        lineItems(first: 15) { nodes { name } }
+        visits(first: 6) { nodes { title isComplete assignedUsers(first: 3) { nodes { name { full } } } } }
+      }
+    }
+  }
+`;
+
+const jobsByStatus = (name: string, status: string) => /* GraphQL */ `
+  query ${name}($after: String) {
+    jobs(first: 30, after: $after, filter: { status: ${status} }) {
+      nodes {
+        id
+        jobNumber
+        title
+        createdAt
+        jobberWebUri
+        client { id name }
+        property { address { city } }
+        lineItems(first: 10) { nodes { name } }
+        visits(first: 6) { nodes { title isComplete startAt assignedUsers(first: 3) { nodes { name { full } } } } }
+      }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+
+/** Jobs in Jobber's "unscheduled" bucket (an open visit with no date), with their visits. */
+export const UNSCHEDULED_JOBS = jobsByStatus("UnscheduledJobs", "unscheduled");
+
+/** Jobs whose visits are all done but the job isn't closed (Jobber's "action required" bucket). */
+export const ACTION_REQUIRED_JOBS = jobsByStatus("ActionRequiredJobs", "action_required");
+
+/** Every quote created since a date, any status (to tell which diagnosed jobs already got a quote). */
+export const RECENT_QUOTES = /* GraphQL */ `
+  query RecentQuotes($after: String, $since: ISO8601DateTime!) {
+    quotes(first: 100, after: $after, filter: { createdAt: { after: $since } }) {
+      nodes { id createdAt client { id } }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+
+/** Quotes sent to customers and not yet approved. */
+export const AWAITING_QUOTES = /* GraphQL */ `
+  query AwaitingQuotes($after: String) {
+    quotes(first: 50, after: $after, filter: { status: awaiting_response }) {
+      nodes {
+        id
+        quoteNumber
+        title
+        createdAt
+        sentAt
+        clientHubViewedAt
+        jobberWebUri
+        amounts { total }
+        client { id name }
+        property { address { city } }
+      }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+
+/** Fallback with only the basic quote fields, in case this API version lacks sentAt / clientHubViewedAt. */
+export const AWAITING_QUOTES_BASIC = /* GraphQL */ `
+  query AwaitingQuotesBasic($after: String) {
+    quotes(first: 50, after: $after, filter: { status: awaiting_response }) {
+      nodes { id quoteNumber title createdAt jobberWebUri amounts { total } client { id name } }
       pageInfo { hasNextPage endCursor }
     }
   }
@@ -86,13 +169,51 @@ export const DAY_VISITS = /* GraphQL */ `
 
 type Nodes<T> = { nodes: T[] } | null;
 
+export type RawRecentQuote = { id: string; createdAt: string; client: { id: string } | null };
+
+export type RawUnscheduledJob = {
+  id: string;
+  jobNumber: number;
+  title: string | null;
+  createdAt: string;
+  jobberWebUri: string | null;
+  client: { id: string; name: string } | null;
+  lineItems: Nodes<{ name: string | null }>;
+  property: { address: { city?: string } | null } | null;
+  visits: Nodes<{ title: string | null; isComplete: boolean; startAt: string | null; assignedUsers: Nodes<{ name: { full: string } | null }> }>;
+};
+
+export type RawQuote = {
+  id: string;
+  quoteNumber: string | number;
+  title: string | null;
+  createdAt: string;
+  sentAt?: string | null;
+  clientHubViewedAt?: string | null;
+  jobberWebUri: string | null;
+  amounts: { total: number | null } | null;
+  client: { id?: string; name: string } | null;
+  property?: { address: { city?: string } | null } | null;
+};
+
+export type RawPartsJob = {
+  id: string;
+  jobNumber: number;
+  title: string | null;
+  jobberWebUri: string | null;
+  client: { name: string } | null;
+  property: { address: { city?: string } | null } | null;
+  lineItems: Nodes<{ name: string | null }>;
+  visits: Nodes<{ title: string | null; isComplete: boolean; assignedUsers: Nodes<{ name: { full: string } | null }> }>;
+};
+
 export type RawDayVisit = {
   startAt: string | null;
   allDay: boolean;
   isComplete: boolean;
   title: string | null;
   assignedUsers: Nodes<{ name: { full: string } | null }>;
-  job: { title: string | null; property: { address: { city?: string; postalCode?: string } | null } | null } | null;
+  job: { jobNumber: number | null; title: string | null; property: { address: { city?: string; postalCode?: string } | null } | null } | null;
 };
 
 export type RawClient = {

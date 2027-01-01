@@ -2,11 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@/lib/firebase";
+import SearchSelect from "@/components/team/SearchSelect";
 import {
   bookingAdvice,
   exactTimeReply,
   fmtMinutes,
+  nowInNewYork,
+  SAME_DAY_LEAD_MIN,
   twoHourWindow,
+  areasForAddress,
   rankTechs,
   summarizeDay,
   type CustomerWindow,
@@ -51,6 +55,17 @@ function nextWorkdays(date: string, count: number): string[] {
 type OpenDay = { date: string; tech: string; arrive: number; after: string | null; extraMiles: number; located: boolean };
 type NextDays = { status: "idle" | "loading" | "ready" | "error"; key: string; days: OpenDay[]; error?: string };
 
+/** Everyday words CSRs type, by skill, so "fridge" finds Refrigerator. */
+const APPLIANCE_KEYWORDS: Record<string, string> = {
+  ref: "fridge freezer icebox ice wine beverage cooler",
+  dw: "dishwasher dish",
+  washer: "washing machine laundry",
+  dryer: "laundry",
+  oven: "stove range cooker microwave cooktop hob",
+  other: "garbage disposal disposer trash compactor",
+  handy: "handyman wiring screens curtains faucet",
+};
+
 type Schedule = { status: "idle" | "loading" | "ready" | "error"; stops: DayStop[]; error?: string };
 
 export default function TechPicker({ data, user }: { data: PickerData; user: User }) {
@@ -67,6 +82,11 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
   const [appliance, setAppliance] = useState(firstAppliance);
   const [brandValue, setBrandValue] = useState(firstBrand);
   const [area, setArea] = useState(data.areas[0]?.name ?? "");
+  const [address, setAddress] = useState("");
+  const [diagnosedBy, setDiagnosedBy] = useState("");
+  const found = areasForAddress(data, address);
+  const zip = found.zip;
+  const zipAreas = found.areas;
   const [slot, setSlot] = useState<PickerInput["slot"]>("first");
   const [parts, setParts] = useState(false);
   const [helper, setHelper] = useState(false);
@@ -74,11 +94,32 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
   const [overrides, setOverrides] = useState<Record<string, boolean>>({});
   const [date, setDate] = useState(todayInNewYork);
   const [schedule, setSchedule] = useState<Schedule>({ status: "idle", stops: [] });
+  const [refreshTick, setRefreshTick] = useState(0);
+  const [loadedAt, setLoadedAt] = useState<number | null>(null);
+
+  // Live clock (Maryland time), ticking every 30 seconds.
+  const [now, setNow] = useState(() => nowInNewYork());
+  const [today, setToday] = useState(todayInNewYork);
+  useEffect(() => {
+    const id = setInterval(() => {
+      setNow(nowInNewYork());
+      setToday(todayInNewYork());
+    }, 30_000);
+    return () => clearInterval(id);
+  }, []);
+  const isToday = date === today;
+  const notBefore = isToday ? now + SAME_DAY_LEAD_MIN : undefined;
+
+  // Today's schedule changes as CSRs book, so reload it every 5 minutes.
+  useEffect(() => {
+    if (!isToday) return;
+    const id = setInterval(() => setRefreshTick((n) => n + 1), 5 * 60_000);
+    return () => clearInterval(id);
+  }, [isToday]);
 
   useEffect(() => {
     let cancelled = false;
-    setSchedule({ status: "loading", stops: [] });
-    setOverrides({});
+    setSchedule((prev) => (refreshTick > 0 && prev.status === "ready" ? prev : { status: "loading", stops: [] }));
     user
       .getIdToken()
       .then((token) =>
@@ -91,7 +132,10 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
       .then(async (res) => {
         const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(body.error ?? `Schedule request failed (${res.status})`);
-        if (!cancelled) setSchedule({ status: "ready", stops: body.stops ?? [] });
+        if (!cancelled) {
+          setSchedule({ status: "ready", stops: body.stops ?? [] });
+          setLoadedAt(nowInNewYork());
+        }
       })
       .catch((e) => {
         if (!cancelled) setSchedule({ status: "error", stops: [], error: e instanceof Error ? e.message : "Couldn't load the schedule." });
@@ -99,7 +143,13 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
     return () => {
       cancelled = true;
     };
-  }, [date, user]);
+  }, [date, user, refreshTick]);
+
+  // A new date starts with no manual corrections.
+  useEffect(() => {
+    setOverrides({});
+    setRefreshTick(0);
+  }, [date]);
 
   const daySummary = useMemo(
     () => (schedule.status === "ready" ? summarizeDay(data, schedule.stops, area) : null),
@@ -130,10 +180,36 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
         nearby,
         day: daySummary?.day,
         window: customerWindow,
+        notBefore,
+        zip: zip || undefined,
+        diagnosedBy: diagnosedBy || undefined,
       }),
-    [data, appliance, tier, brand, area, slot, parts, helper, exclusive, nearby, daySummary, customerWindow]
+    [data, appliance, tier, brand, area, slot, parts, helper, exclusive, nearby, daySummary, customerWindow, notBefore, zip, diagnosedBy]
   );
   const booking = bookingAdvice(customerWindow);
+  const applianceOptions = useMemo(
+    () =>
+      data.appliances.flatMap((g) =>
+        g.options.map((o) => ({ value: o.value, label: o.label, group: g.group, keywords: APPLIANCE_KEYWORDS[o.value.split("|")[0]] ?? "" })),
+      ),
+    [data.appliances],
+  );
+  const brandOptions = useMemo(
+    () => [
+      ...Object.entries(data.tiers).flatMap(([id, t]) => t.brands.map((b) => ({ value: `${id}|${b}`, label: b, group: t.label }))),
+      { value: "unknown|Other / not sure", label: "Other / not sure", group: "Not listed" },
+    ],
+    [data.tiers],
+  );
+  const areaOptions = useMemo(
+    () =>
+      data.areas.map((a) => ({
+        value: a.name,
+        label: a.zips?.length && !data.serviceLines?.some((l) => l.area === a.name) ? `${a.name} (${a.zips.join(", ")})` : a.name,
+        keywords: [...(a.zips ?? []), a.name === "DC" ? "washington dc district of columbia" : ""].join(" "),
+      })),
+    [data.areas, data.serviceLines],
+  );
   const routeTechs = data.techs.filter((t) => Boolean(t.handyman) === isHandyman);
   const toggleNearby = (id: string, on: boolean) => setOverrides((prev) => ({ ...prev, [id]: on }));
   const good = result.ranked.filter((r) => r.ok);
@@ -143,7 +219,7 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
   const jobPlaced = data.areas.some((a) => a.name === area && a.lat != null);
   const weekend = isWeekend(date);
   const dayIsFull = schedule.status === "ready" && jobPlaced && good.length > 0 && (weekend || !good.some((r) => r.plan));
-  const searchKey = [date, area, appliance, brandValue, customerWindow, parts, exclusive ?? ""].join("|");
+  const searchKey = [date, area, appliance, brandValue, customerWindow, parts, exclusive ?? "", diagnosedBy, zip].join("|");
 
   const findNextDays = useCallback(async () => {
     const key = searchKey;
@@ -172,6 +248,8 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
           nearby: sum.nearby,
           day: sum.day,
           window: customerWindow,
+          zip: zip || undefined,
+          diagnosedBy: diagnosedBy || undefined,
         });
         const best = r.ranked.find((x) => x.ok && x.plan);
         if (best?.plan)
@@ -181,7 +259,7 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
     } catch (e) {
       setNextDays({ status: "error", key, days: [], error: e instanceof Error ? e.message : "Couldn't check other days." });
     }
-  }, [searchKey, user, date, data, area, appliance, tier, brand, slot, parts, helper, exclusive, customerWindow]);
+  }, [searchKey, user, date, data, area, appliance, tier, brand, slot, parts, helper, exclusive, customerWindow, zip, diagnosedBy]);
 
   useEffect(() => {
     if (dayIsFull && nextDays.key !== searchKey && nextDays.status !== "loading") void findNextDays();
@@ -196,6 +274,8 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
     setAppliance(firstAppliance);
     setBrandValue(firstBrand);
     setArea(data.areas[0]?.name ?? "");
+    setAddress("");
+    setDiagnosedBy("");
     setSlot("first");
     setParts(false);
     setHelper(false);
@@ -210,43 +290,9 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
         className="grid gap-4 self-start rounded-2xl border border-gray-200 bg-[#F4F7FF] p-5"
         onSubmit={(e) => e.preventDefault()}
       >
-        <label className="grid gap-1.5 text-sm font-semibold text-gray-900">
-          Appliance
-          <select className={selectClass} value={appliance} onChange={(e) => setAppliance(e.target.value)}>
-            {data.appliances.map((g) => (
-              <optgroup key={g.group} label={g.group}>
-                {g.options.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
+        <SearchSelect label="Appliance" options={applianceOptions} value={appliance} onChange={setAppliance} />
 
-        <label className="grid gap-1.5 text-sm font-semibold text-gray-900">
-          Brand
-          <select
-            className={selectClass}
-            value={brandValue}
-            onChange={(e) => setBrandValue(e.target.value)}
-            disabled={isHandyman}
-          >
-            {Object.entries(data.tiers).map(([id, t]) => (
-              <optgroup key={id} label={t.label}>
-                {t.brands.map((b) => (
-                  <option key={b} value={`${id}|${b}`}>
-                    {b}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-            <optgroup label="Not listed">
-              <option value="unknown|Other / not sure">Other / not sure</option>
-            </optgroup>
-          </select>
-        </label>
+        <SearchSelect label="Brand" options={brandOptions} value={brandValue} onChange={setBrandValue} disabled={isHandyman} />
         <p className="-mt-2 text-sm text-gray-600">
           {isHandyman
             ? "Brand doesn't matter for handyman jobs."
@@ -256,20 +302,65 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
         </p>
 
         <label className="grid gap-1.5 text-sm font-semibold text-gray-900">
-          Service area
-          <select
-            className={selectClass}
-            value={area}
-            onChange={(e) => {
-              setArea(e.target.value);
-              setOverrides({});
-            }}
-          >
-            {data.areas.map((a) => (
-              <option key={a.name}>{a.name}</option>
-            ))}
+          Visit
+          <select className={selectClass} value={diagnosedBy} onChange={(e) => setDiagnosedBy(e.target.value)}>
+            <option value="">New job (diagnosis visit)</option>
+            {data.techs
+              .filter((t) => !t.handyman)
+              .map((t) => (
+                <option key={t.id} value={t.id}>
+                  Repair visit, diagnosed by {t.name}
+                </option>
+              ))}
           </select>
         </label>
+
+        <div className="grid gap-1.5">
+          <label htmlFor="customer-address" className="text-sm font-semibold text-gray-900">
+            Customer address or ZIP
+          </label>
+          <input
+            id="customer-address"
+            type="text"
+            autoComplete="off"
+            value={address}
+            placeholder="Paste the address, or just the ZIP"
+            onChange={(e) => {
+              const next = e.target.value;
+              setAddress(next);
+              const matches = areasForAddress(data, next).areas;
+              if (matches.length && !matches.includes(area)) {
+                setArea(matches[0]);
+                setOverrides({});
+              }
+            }}
+            className={selectClass}
+          />
+          {address && (
+            <p className="text-sm text-gray-600">
+              {zipAreas.length === 0
+                ? zip
+                  ? `ZIP ${zip} isn't in any service area on the list. Check the Jobber map and ask the office.`
+                  : "No ZIP or known town found yet. Add the 5-digit ZIP."
+                : found.by === "town"
+                  ? `${zipAreas[0]} (from the town name${zip ? `; ZIP ${zip} isn't on the list yet` : ""})`
+                  : zipAreas.length === 1
+                    ? `ZIP ${zip} → ${zipAreas[0]}`
+                    : `ZIP ${zip} is in ${zipAreas.join(" and ")}. Pick the one the customer named.`}
+            </p>
+          )}
+        </div>
+
+        <SearchSelect
+          label="Service area"
+          placeholder="Type an area or ZIP"
+          options={areaOptions}
+          value={area}
+          onChange={(v) => {
+            setArea(v);
+            setOverrides({});
+          }}
+        />
 
         {schedule.status === "error" && (
           <label className="grid gap-1.5 text-sm font-semibold text-gray-900">
@@ -304,9 +395,26 @@ export default function TechPicker({ data, user }: { data: PickerData; user: Use
           </div>
           <p className="text-sm text-gray-600">
             {dayLabel(date)}
-            {date === todayInNewYork() ? " · today in Maryland (Eastern time)" : ""}
+            {isToday ? " · today in Maryland (Eastern time)" : ""}
             {isWeekend(date) ? " · weekend" : ""}
           </p>
+          {isToday && (
+            <p className="text-sm font-semibold text-[#002D72]">
+              Now {fmtMinutes(now)} in Maryland. Plans start from {fmtMinutes(Math.ceil((now + SAME_DAY_LEAD_MIN) / 15) * 15)}.
+            </p>
+          )}
+          {schedule.status === "ready" && (
+            <p className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+              {loadedAt != null ? `Schedule loaded at ${fmtMinutes(loadedAt)}.` : ""}
+              <button
+                type="button"
+                onClick={() => setRefreshTick((n) => n + 1)}
+                className="font-semibold text-[#002D72] underline"
+              >
+                Refresh
+              </button>
+            </p>
+          )}
         </div>
 
         <fieldset className="grid gap-1">

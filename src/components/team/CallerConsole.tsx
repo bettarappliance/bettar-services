@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { collection, db, limit, onSnapshot, orderBy, query, type User } from "@/lib/firebase";
 import type { CallerCall, CallerHistory, CallerJob, LookupResponse } from "@/lib/callerTypes";
 import { applianceCode, etaOverdue, parseEta } from "@/lib/jobDetails";
+import { PART_STATUS_LABEL, trackingLink, type PartStatus } from "@/lib/parts";
 
 type LiveCall = { id: string; phone: string | null; line: string | null; status: string; ringingAt: string | null; updatedAt: Date | null };
 
@@ -294,7 +295,7 @@ function History({ h, phone }: { h: CallerHistory; phone: string | null }) {
   const facts = [
     ["Customer since", fmtDate(c.customerSince) || "—"],
     ["Jobs", String(h.stats.jobs)],
-    [h.stats.jobs > h.stats.jobsShown ? `Return visits (last ${h.stats.jobsShown} jobs)` : "Return visits", String(h.stats.returns)],
+    [h.stats.jobs > h.stats.jobsShown ? `Returns, not fixed first time (last ${h.stats.jobsShown} jobs)` : "Returns, not fixed first time", String(h.stats.returns)],
     ["Balance owed", money(owed)],
   ];
   return (
@@ -420,7 +421,19 @@ function JobRow({ j }: { j: CallerJob }) {
           )}
         </span>
         <span className="flex gap-1.5">
-          {j.isReturn && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Return visit</span>}
+          {j.stage === "repair" && (
+            <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800">
+              {open ? "Repair stage (quote approved)" : "Repaired"}
+            </span>
+          )}
+          {j.stage === "diagnosis" && (
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700">
+              {open ? "Diagnosis stage" : "Diagnosis only"}
+            </span>
+          )}
+          {j.isReturn && (
+            <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-[#D32F2F]">RETURN: not fixed after repair</span>
+          )}
           {d.partsStatus && (
             <span
               className={`rounded-full px-2 py-0.5 text-xs font-semibold ${j.partsWaiting ? "bg-blue-100 text-[#002D72]" : "bg-gray-100 text-gray-700"}`}
@@ -436,6 +449,30 @@ function JobRow({ j }: { j: CallerJob }) {
       </p>
       {facts && <p className="text-sm font-medium text-gray-800">{facts}</p>}
       {j.nextVisit && <p className="text-sm text-[#002D72]">Next visit: {fmtDateTime(j.nextVisit.startAt)}</p>}
+      {j.checkIn && (
+        <div className="rounded-lg bg-[#F4F7FF] px-3 py-2 text-sm text-gray-800">
+          <span className="font-semibold">Parts check-in:</span>{" "}
+          {j.checkIn.parts.map((p, i) => (
+            <span key={i}>
+              {i > 0 ? " · " : ""}
+              {p.name}: {PART_STATUS_LABEL[p.status as PartStatus] ?? p.status}
+              {p.status === "waiting" ? (p.eta ? ` (ETA ${p.eta})` : " (no ETA yet)") : ""}
+              {p.status === "waiting" && p.tracking ? (
+                <>
+                  {" "}
+                  <a href={trackingLink(p.tracking).url} target="_blank" rel="noopener noreferrer" className="text-[#002D72] underline">
+                    {trackingLink(p.tracking).carrier} tracking
+                  </a>
+                </>
+              ) : null}
+            </span>
+          ))}
+          {j.checkIn.note ? ` · Note: ${j.checkIn.note}` : ""}
+          <span className="block text-xs text-gray-500">
+            Updated {fmtDateTime(j.checkIn.updatedAt)} by {j.checkIn.updatedBy}
+          </span>
+        </div>
+      )}
       {d.partEta && j.partsWaiting && (
         <p className={`text-sm ${etaOverdue(d) ? "font-semibold text-[#D32F2F]" : "text-gray-700"}`}>
           Part ETA: {fmtEta(d.partEta)}
@@ -443,7 +480,7 @@ function JobRow({ j }: { j: CallerJob }) {
         </p>
       )}
       {open && d.partsStatus.toLowerCase() === "part ordered" && !d.partEta && (
-        <p className="text-sm text-amber-800">Part ordered, but no ETA in Jobber.</p>
+        <p className="text-sm text-amber-800">Part ordered, but no ETA in the title. Add it like [Part ordered ETA 1/12].</p>
       )}
       {open && j.missing.length > 0 && (
         <p className="text-sm text-amber-800">Missing in Jobber: {j.missing.join(", ")}</p>

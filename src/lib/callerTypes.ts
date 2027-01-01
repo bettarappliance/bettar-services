@@ -24,7 +24,10 @@ export type CallerJob = {
   total: number | null;
   url: string | null;
   address: string;
+  /** "RETURN" in the title: the repair didn't hold, so the tech goes back. */
   isReturn: boolean;
+  /** From the title rule: "Repair" in the title means the quote was approved. */
+  stage: "repair" | "diagnosis" | "";
   notes: string;
   techs: string[];
   nextVisit: CallerVisit | null;
@@ -35,6 +38,8 @@ export type CallerJob = {
   applianceMismatch: boolean;
   /** Parts status still needs a follow-up. */
   partsWaiting: boolean;
+  /** Latest parts check-in by the in-house team, if any. */
+  checkIn?: { parts: { name: string; status: string; eta: string; tracking?: string }[]; note: string; updatedAt: string; updatedBy: string } | null;
 };
 
 export type CallerCall = {

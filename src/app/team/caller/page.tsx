@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import Header from "@/components/Header";
+import TeamNav from "@/components/team/TeamNav";
 import StaffAuth from "@/components/StaffAuth";
 import CallerConsole from "@/components/team/CallerConsole";
 
@@ -29,6 +30,7 @@ export default function CallerPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <TeamNav />
       <StaffAuth title="Caller lookup">
         {(user, signOutUser) => (
           <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">

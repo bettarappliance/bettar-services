@@ -164,7 +164,10 @@ do {
       zip: (v.job?.property?.address?.postalCode ?? "").slice(0, 5),
       city: v.job?.property?.address?.city ?? "",
       anchor: /route anchor|internal anchor|home base|office parts pickup/i.test(title),
-      isReturn: /\breturn\b/i.test(title),
+      // "RETURN" (in capitals) = the repair didn't hold and the tech has to go back.
+      isReturn: /\bRETURN\b/.test(title),
+      // Team rule: "Repair" in the visit title (outside notes) = repair visit, else diagnosis.
+      isRepairVisit: /\brepair(s|ed|ing)?\b/i.test((v.title ?? "").replace(/\([^)]*\)|\[[^\]]*\]/g, " ")),
       partsInOffice: /part[s]?\s+in\s+office/i.test(title),
       warehouse: /warehouse/i.test(title),
       ...(() => {

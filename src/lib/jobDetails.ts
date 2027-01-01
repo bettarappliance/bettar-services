@@ -1,6 +1,7 @@
 /**
- * Reads the job details the office fills in Jobber: the Appliance, Brand,
- * Model number and Parts status custom fields, plus the tech's notes in the
+ * Reads the job details the office fills in Jobber: the Appliance, Brand and
+ * Model number custom fields, the parts status written in the job or visit
+ * title (e.g. "[Part ordered ETA 12/31]"), and the tech's notes in the
  * Diagnostic Fee line item ("Appliance:", "Model/Serial:").
  */
 
@@ -11,8 +12,9 @@ export type JobDetails = {
   appliance: string;
   brand: string;
   model: string;
+  /** Parts status read from the title, e.g. "Part ordered". */
   partsStatus: string;
-  /** Part ETA as typed (month/day/year). */
+  /** Latest part ETA found in the title, as typed (month/day/year). */
   partEta: string;
   /** What the tech wrote in the line item description. */
   reportAppliance: string;
@@ -23,8 +25,6 @@ export const FIELD_LABELS = {
   appliance: "Appliance",
   brand: "Brand",
   model: "Model number",
-  partsStatus: "Parts status",
-  partEta: "Part ETA",
 } as const;
 
 /** Parts statuses that still need a follow-up (quote, order or return visit). */
@@ -51,15 +51,57 @@ function reportLine(text: string, name: RegExp): string {
   return "";
 }
 
-export function readJobDetails(fields: RawCustomField[] | null | undefined, lineItems: RawLineItem[] | null | undefined): JobDetails {
+// Order matters: the first match wins, so later steps are checked first.
+const PART_STEPS: [string, RegExp][] = [
+  ["Customer declined", /\bdeclined\b/i],
+  ["Part installed", /\binstalled\b/i],
+  ["Part in truck", /\bin\s+(the\s+)?truck\b/i],
+  ["Part in office", /\bin\s+(the\s+)?office\b|\bpart[s]?\s+received\b/i],
+  ["Quote sent - waiting on customer", /\bquote\s+sent\b|\bwaiting\s+on\s+(the\s+)?customer\b/i],
+  ["Part ordered", /\bordered\b|\bordering\b|\beta\b/i],
+  ["Part needed - quoting", /\bquoting\b|\bpart[s]?\s+needed\b|\bneeds?\s+(a\s+)?part/i],
+  ["No parts needed", /\bno\s+parts?\b/i],
+];
+
+const DATE_IN_TEXT = /\b(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\b/g;
+
+/**
+ * Parts status and ETA from a title. The agreed format is a bracket such as
+ * "[Part ordered ETA 12/31]" or "[Part in office]"; older free-text notes like
+ * "(Parts ETA 12/31)" are read too. With several ETAs, the latest one wins.
+ */
+export function readPartsFromTitle(title: string, now = new Date()): { partsStatus: string; partEta: string } {
+  const bracket = [...title.matchAll(/\[([^\]]*)\]/g)].map((m) => m[1]).find((t) => /part|quote|declined|eta/i.test(t));
+  const text = bracket ?? (/\bparts?\b|\beta\b|\bquote\b/i.test(title) ? title : "");
+  if (!text) return { partsStatus: "", partEta: "" };
+  const partsStatus = PART_STEPS.find(([, re]) => re.test(text))?.[0] ?? "";
+  const etaText = text.split(/\beta\b/i).slice(1).join(" ");
+  let partEta = "";
+  let latest = -Infinity;
+  for (const m of etaText.matchAll(DATE_IN_TEXT)) {
+    const d = parseEta(m[1], now);
+    if (d && d.getTime() > latest) {
+      latest = d.getTime();
+      partEta = m[1];
+    }
+  }
+  return { partsStatus, partEta };
+}
+
+export function readJobDetails(
+  fields: RawCustomField[] | null | undefined,
+  lineItems: RawLineItem[] | null | undefined,
+  titles: string[] = [],
+): JobDetails {
   const f = fields ?? [];
   const notes = (lineItems ?? []).map((l) => l.description ?? "").join("\n");
+  const parts = titles.map((t) => readPartsFromTitle(t)).find((p) => p.partsStatus || p.partEta) ?? { partsStatus: "", partEta: "" };
   return {
     appliance: fieldValue(f, FIELD_LABELS.appliance),
     brand: fieldValue(f, FIELD_LABELS.brand),
     model: fieldValue(f, FIELD_LABELS.model),
-    partsStatus: fieldValue(f, FIELD_LABELS.partsStatus),
-    partEta: fieldValue(f, FIELD_LABELS.partEta),
+    partsStatus: parts.partsStatus,
+    partEta: parts.partEta,
     reportAppliance: reportLine(notes, /^\s*appliance\s*:/i),
     reportModel: reportLine(notes, /^\s*model(\s*\/\s*serial)?\s*:/i),
   };
@@ -124,4 +166,25 @@ export function etaOverdue(d: JobDetails, now = new Date()): boolean {
   if (!eta) return false;
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return eta.getTime() < today.getTime();
+}
+
+/** The title without notes in (round) or [square] brackets. */
+const withoutNotes = (title: string) => title.replace(/\([^)]*\)|\[[^\]]*\]/g, " ");
+
+/**
+ * The team's title rule: "Repair" in the title (outside the notes) means the
+ * repair visit, so the quote was approved. Without it, the visit is the
+ * diagnosis. Route anchors and blank titles return "".
+ */
+export function visitStage(title: string): "repair" | "diagnosis" | "" {
+  const main = withoutNotes(title).trim();
+  if (!main || /route anchor|internal anchor|home base/i.test(main)) return "";
+  return /\brepair(s|ed|ing)?\b/i.test(main) ? "repair" : "diagnosis";
+}
+
+/** A job has reached the repair stage once any of its titles says so. */
+export function jobStage(titles: string[]): "repair" | "diagnosis" | "" {
+  const stages = titles.map(visitStage).filter(Boolean);
+  if (stages.includes("repair")) return "repair";
+  return stages.length ? "diagnosis" : "";
 }

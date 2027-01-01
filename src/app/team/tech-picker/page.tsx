@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { FirebaseError } from "firebase/app";
 import { db, doc, getDoc, type User } from "@/lib/firebase";
 import Header from "@/components/Header";
+import TeamNav from "@/components/team/TeamNav";
 import StaffAuth from "@/components/StaffAuth";
 import TechPicker from "@/components/TechPicker";
 import type { PickerData } from "@/lib/techPicker";
@@ -66,6 +67,7 @@ export default function TechPickerPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <TeamNav />
       <StaffAuth title="Tech picker">
         {(user, signOutUser) => <PickerLoader user={user} onSignOut={signOutUser} />}
       </StaffAuth>

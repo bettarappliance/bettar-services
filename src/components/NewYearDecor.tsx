@@ -2,7 +2,7 @@ import Link from "next/link";
 
 // New Year 2027 seasonal decor. To remove after the season: delete this file
 // and the <NewYearConfetti />, <NewYearBanner />, <NewYearFooter /> and
-// <NewYearPill /> lines that use it.
+// <NewYearPill /> lines that use it (and the HideOnTeamPages wrappers around them).
 
 const confetti = ["#d4af37", "#f6d783", "#ffffff", "#D32F2F", "#9fc3ff"];
 
